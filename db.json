@@ -2,7 +2,7 @@
   "users": [
     {
       "id": "1",
-      "fullName": "Nguyễn Minh Quân",
+      "fullName": "Nguyễn Minh A",
       "email": "demo@verde.vn",
       "password": "123456",
       "phone": "0912345678",
@@ -31,11 +31,21 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2026/11/ao-polo-dong-phuc-cong-ty-dai-tay-mau-xanh-den-phoi-le-trang-1.png",
       "name": "Áo polo đồng phục VERDE",
       "price": "189.000đ",
-      "colors": ["#365349", "#e4dfcd", "#28364b"],
+      "colors": [
+        "#365349",
+        "#e4dfcd",
+        "#28364b"
+      ],
       "priceValue": 189000,
       "category": "polo",
       "material": "cotton",
-      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
       "addedAt": "2026-11-14",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2026/11/ao-polo-dong-phuc-cong-ty-dai-tay-mau-xanh-den-phoi-le-trang-1.png",
@@ -50,11 +60,21 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2025/12/cover-danh-muc-dong-phuc-co-tron.jpg",
       "name": "Áo thun đồng phục cổ tròn",
       "price": "149.000đ",
-      "colors": ["#f1eee4", "#343b3b", "#74856b"],
+      "colors": [
+        "#f1eee4",
+        "#343b3b",
+        "#74856b"
+      ],
       "priceValue": 149000,
       "category": "tshirt",
       "material": "cotton",
-      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
       "addedAt": "2026-11-12",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2025/12/cover-danh-muc-dong-phuc-co-tron.jpg",
@@ -69,11 +89,20 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so-ava.jpg",
       "name": "Áo sơ mi đồng phục công sở",
       "price": "259.000đ",
-      "colors": ["#f1eee4", "#bacbd7", "#28364b"],
+      "colors": [
+        "#f1eee4",
+        "#bacbd7",
+        "#28364b"
+      ],
       "priceValue": 259000,
       "category": "shirt",
       "material": "kate",
-      "sizes": ["S", "M", "L", "XL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "addedAt": "2026-11-10",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so-ava.jpg",
@@ -88,11 +117,20 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2022/06/quan-au-nu-dep-tinh-te-1.jpg",
       "name": "Quần tây đồng phục VERDE",
       "price": "320.000đ",
-      "colors": ["#22252a", "#394b68", "#a6a6a6"],
+      "colors": [
+        "#22252a",
+        "#394b68",
+        "#a6a6a6"
+      ],
       "priceValue": 320000,
       "category": "pants",
       "material": "kaki",
-      "sizes": ["S", "M", "L", "XL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "addedAt": "2026-11-09",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2022/06/quan-au-nu-dep-tinh-te-1.jpg",
@@ -107,11 +145,20 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so-thiet-ke-tre-trung.jpg",
       "name": "Quần jean VERDE",
       "price": "690.000đ",
-      "colors": ["#394b68", "#22252a", "#a6a6a6"],
+      "colors": [
+        "#394b68",
+        "#22252a",
+        "#a6a6a6"
+      ],
       "priceValue": 690000,
       "category": "pants",
       "material": "jean",
-      "sizes": ["S", "M", "L", "XL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "addedAt": "2026-11-08",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so-thiet-ke-tre-trung.jpg",
@@ -126,11 +173,21 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so-nu.jpg",
       "name": "Áo sơ mi dài tay cao cấp",
       "price": "289.000đ",
-      "colors": ["#f1eee4", "#b8c5d1", "#22252a"],
+      "colors": [
+        "#f1eee4",
+        "#b8c5d1",
+        "#22252a"
+      ],
       "priceValue": 289000,
       "category": "shirt",
       "material": "kate",
-      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
       "addedAt": "2026-11-07",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so-nu.jpg",
@@ -145,11 +202,20 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2025/09/ao-khoac-dong-phuc-cong-ty-ag02-ghi-phoi-den-1.jpg",
       "name": "Áo khoác đồng phục VERDE",
       "price": "450.000đ",
-      "colors": ["#22252a", "#365349", "#a6a6a6"],
+      "colors": [
+        "#22252a",
+        "#365349",
+        "#a6a6a6"
+      ],
       "priceValue": 450000,
       "category": "jacket",
       "material": "polyester",
-      "sizes": ["M", "L", "XL", "XXL"],
+      "sizes": [
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
       "addedAt": "2026-11-06",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2025/09/ao-khoac-dong-phuc-cong-ty-ag02-ghi-phoi-den-1.jpg",
@@ -164,11 +230,19 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2026/07/tap-de-dong-phuc.jpg",
       "name": "Tạp dề đồng phục nhà hàng",
       "price": "129.000đ",
-      "colors": ["#aa8568", "#4d6353", "#353c3a"],
+      "colors": [
+        "#aa8568",
+        "#4d6353",
+        "#353c3a"
+      ],
       "priceValue": 129000,
       "category": "apron",
       "material": "canvas",
-      "sizes": ["S", "M", "L"],
+      "sizes": [
+        "S",
+        "M",
+        "L"
+      ],
       "addedAt": "2026-11-05",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2026/07/tap-de-dong-phuc.jpg",
@@ -183,11 +257,20 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2026/11/ao-polo-dong-phuc-cong-ty-dai-tay-mau-xam-chi-phoi-le-trang-1.png",
       "name": "Áo polo đồng phục phối màu",
       "price": "219.000đ",
-      "colors": ["#365349", "#f1eee4", "#22252a"],
+      "colors": [
+        "#365349",
+        "#f1eee4",
+        "#22252a"
+      ],
       "priceValue": 219000,
       "category": "polo",
       "material": "cotton",
-      "sizes": ["S", "M", "L", "XL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "addedAt": "2026-11-04",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2026/11/ao-polo-dong-phuc-cong-ty-dai-tay-mau-xam-chi-phoi-le-trang-1.png",
@@ -202,11 +285,21 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so.jpg",
       "name": "Bộ đồng phục nhân viên VERDE",
       "price": "650.000đ",
-      "colors": ["#394b68", "#22252a", "#e4dfcd"],
+      "colors": [
+        "#394b68",
+        "#22252a",
+        "#e4dfcd"
+      ],
       "priceValue": 650000,
       "category": "set",
       "material": "polyester",
-      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
       "addedAt": "2026-11-03",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2022/04/dong-phuc-cong-so.jpg",
@@ -221,11 +314,20 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2026/11/ao-polo-dong-phuc-cong-ty-dai-tay-mau-nau-choco-phoi-le-trang-1.png",
       "name": "Áo thun đồng phục dài tay",
       "price": "179.000đ",
-      "colors": ["#f1eee4", "#365349", "#22252a"],
+      "colors": [
+        "#f1eee4",
+        "#365349",
+        "#22252a"
+      ],
       "priceValue": 179000,
       "category": "tshirt",
       "material": "cotton",
-      "sizes": ["S", "M", "L", "XL"],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
       "addedAt": "2026-11-02",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2026/11/ao-polo-dong-phuc-cong-ty-dai-tay-mau-nau-choco-phoi-le-trang-1.png",
@@ -240,11 +342,19 @@
       "image": "https://dongphuchaianh.vn/wp-content/uploads/2024/12/dong-phuc-cong-ty-ao-khoac-mau-vang-phoi-dong-phuc-hai-anh.jpg",
       "name": "Áo khoác đồng phục công sở",
       "price": "790.000đ",
-      "colors": ["#22252a", "#394b68", "#a6a6a6"],
+      "colors": [
+        "#22252a",
+        "#394b68",
+        "#a6a6a6"
+      ],
       "priceValue": 790000,
       "category": "jacket",
       "material": "polyester",
-      "sizes": ["M", "L", "XL"],
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
       "addedAt": "2026-11-01",
       "images": [
         "https://dongphuchaianh.vn/wp-content/uploads/2024/12/dong-phuc-cong-ty-ao-khoac-mau-vang-phoi-dong-phuc-hai-anh.jpg",
@@ -255,5 +365,6 @@
       "reviewCount": 25
     }
   ],
-  "contacts": []
+  "contacts": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

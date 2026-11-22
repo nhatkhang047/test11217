@@ -17,7 +17,6 @@ export default function LoginPage() {
   const redirectState = location.state as { from?: string; notice?: string } | null;
   const redirectFrom = redirectState && redirectState.from ? redirectState.from : '/tai-khoan';
   const redirectNotice = redirectState && redirectState.notice ? redirectState.notice : '';
-
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
@@ -25,7 +24,7 @@ export default function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(function () {
-    document.title = 'Đăng nhập | Đồng phục';
+    document.title = 'Đăng nhập';
   }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {

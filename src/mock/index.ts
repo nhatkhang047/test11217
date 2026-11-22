@@ -6,3 +6,6 @@ export * from './catalogProducts';
 export * from './catalogFilters';
 export * from './orders';
 export * from './addresses';
+export * from './productReviews';
+export * from './chatData';
+export * from './users';

@@ -3,12 +3,12 @@ import { Link, useParams } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import OrderActions from '@/components/OrderActions/OrderActions';
-import { orderPaymentMethodLabels, orderPaymentStatusLabels, orderStatusLabels } from '@/constants/orders';
+import { orderPaymentMethodLabels, orderPaymentStatusLabels, orderStatusLabels } from '@/features/orders/orderConstants';
 import { useOrders } from '@/features/orders/OrdersContext';
 import { formatCartPrice } from '@/utils/cart';
 import { formatOrderDate, getOrderTotals } from '@/utils/orders';
-import './ProductsPage.scss';
-import './OrdersPage.scss';
+import '@/pages/ProductsPage/ProductsPage.scss';
+import '@/pages/OrdersPage/OrdersPage.scss';
 import './OrderDetailPage.scss';
 
 export default function OrderDetailPage() {

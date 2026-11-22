@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
-import { chatbotConfig } from '@/constants/chatbot';
+import { chatbotConfig } from '../chatbotConfig';
 import { useAuth } from '@/features/auth/AuthContext';
 import { PATHS } from '@/router/paths';
 import ChatInput from './ChatInput';
@@ -284,13 +284,6 @@ export default function ChatPanel(props: ChatPanelProps) {
         }
     }
 
-    let statusText = 'Đang kết nối WebSocket...';
-    if (connectionStatus === 'connected') {
-        statusText = 'Đã kết nối trực tiếp với tư vấn viên VERDE';
-    } else if (connectionStatus === 'fallback') {
-        statusText = 'Chế độ cục bộ (chạy npm run chat-server để bật WebSocket)';
-    }
-
     return (
         <section
             id={props.panelId}
@@ -349,7 +342,6 @@ export default function ChatPanel(props: ChatPanelProps) {
             <ChatInput
                 inputRef={props.inputRef}
                 onSendMessage={handleSendMessage}
-                statusText={statusText}
             />
         </section>
     );

@@ -4,7 +4,7 @@ import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import ProductCard from '@/components/ProductCard';
 import { useFavorites } from '@/features/favorites/FavoritesContext';
-import './ProductsPage.scss';
+import '@/pages/ProductsPage/ProductsPage.scss';
 import './FavoritesPage.scss';
 
 export default function FavoritesPage() {

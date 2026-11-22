@@ -1,10 +1,9 @@
 import { useId, useState, type KeyboardEvent, type RefObject } from 'react';
-import { chatbotConfig } from '@/constants/chatbot';
+import { chatbotConfig } from '../chatbotConfig';
 
 type ChatInputProps = {
     inputRef: RefObject<HTMLTextAreaElement>;
     onSendMessage: (content: string) => void;
-    statusText: string;
     disabled?: boolean;
 };
 
@@ -59,7 +58,7 @@ export default function ChatInput(props: ChatInputProps) {
                 </button>
             </div>
             <div className="chatbot-composer__meta">
-                <p id={noticeId}>{props.statusText}</p>
+                <p id={noticeId}></p>
                 <span>{draft.length}/{chatbotConfig.maxMessageLength}</span>
             </div>
         </div>

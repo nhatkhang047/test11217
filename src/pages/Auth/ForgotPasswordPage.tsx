@@ -7,7 +7,7 @@ export default function ForgotPasswordPage() {
   const [successMessage, setSuccessMessage] = useState('');
 
   useEffect(function () {
-    document.title = 'Quên mật khẩu | Đồng phục';
+    document.title = 'Quên mật khẩu ';
   }, []);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {

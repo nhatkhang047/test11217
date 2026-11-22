@@ -7,58 +7,27 @@ import { useAuth } from '@/features/auth/AuthContext';
 import { useCart } from '@/features/cart/CartContext';
 import { getProductById, getRelatedProducts } from '@/api';
 import { catalogProducts } from '@/mock/catalogProducts';
+import { defaultProductReviews, type ProductReviewItem } from '@/mock/productReviews';
 import { PATHS } from '@/router/paths';
 import type { CatalogProduct } from '@/types/catalog';
 import { formatCartPrice } from '@/utils/cart';
 import './ProductDetailPage.scss';
 
-interface ProductReviewItem {
-  id: string;
-  name: string;
-  rating: number;
-  date: string;
-  comment: string;
-}
-
 const REVIEWS_STORAGE_PREFIX = 'verde_product_reviews_';
-
-const defaultReviews: ProductReviewItem[] = [
-  {
-    id: 'seed-1',
-    name: 'Nguyễn Minh Anh',
-    rating: 5,
-    date: '10/11/2026',
-    comment: 'Sản phẩm rất đẹp, chất vải mềm và mặc rất thoải mái. Mình rất hài lòng với chất lượng.',
-  },
-  {
-    id: 'seed-2',
-    name: 'Trần Hoàng Nam',
-    rating: 4,
-    date: '08/11/2026',
-    comment: 'Form áo đẹp, đường may chắc chắn. Sản phẩm phù hợp để làm đồng phục công ty.',
-  },
-  {
-    id: 'seed-3',
-    name: 'Lê Thảo Vy',
-    rating: 5,
-    date: '05/11/2026',
-    comment: 'Màu sắc giống hình, mặc thoáng mát cả ngày. Sẽ tiếp tục ủng hộ VERDE.',
-  },
-];
 
 function loadProductReviews(productId: number): ProductReviewItem[] {
   try {
     const raw = window.localStorage.getItem(REVIEWS_STORAGE_PREFIX + productId);
     if (!raw) {
-      return defaultReviews;
+      return defaultProductReviews;
     }
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
       return parsed as ProductReviewItem[];
     }
-    return defaultReviews;
+    return defaultProductReviews;
   } catch {
-    return defaultReviews;
+    return defaultProductReviews;
   }
 }
 

@@ -3,7 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import { createVnpayPaymentUrl } from '@/api';
-import { orderPaymentMethodLabels } from '@/constants/orders';
+import { orderPaymentMethodLabels } from '@/features/orders/orderConstants';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useCart } from '@/features/cart/CartContext';
 import { useOrders } from '@/features/orders/OrdersContext';
@@ -14,7 +14,7 @@ import type { Order, OrderPaymentMethod } from '@/types/order';
 import { addressesStorageKey, formatShippingAddress, loadSavedAddresses } from '@/utils/addresses';
 import { formatCartPrice } from '@/utils/cart';
 import { parseCheckoutDraft } from '@/utils/checkout';
-import './ProductsPage.scss';
+import '@/pages/ProductsPage/ProductsPage.scss';
 import './CheckoutPage.scss';
 
 type AddressState = {

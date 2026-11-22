@@ -8,7 +8,7 @@ import { formatShirtLogos } from '@/features/shirt-customization/shirtLogos';
 import { formatCartPrice } from '@/utils/cart';
 import { findShirtModel } from '@/features/shirt-customization/shirtModels';
 import { PATHS } from '@/router/paths';
-import './ProductsPage.scss';
+import '@/pages/ProductsPage/ProductsPage.scss';
 import './CartPage.scss';
 
 export default function CartPage() {

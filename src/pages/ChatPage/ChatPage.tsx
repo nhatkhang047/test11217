@@ -3,85 +3,34 @@ import { Link } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import { useAuth } from '@/features/auth/AuthContext';
+import {
+  chatQuickSuggestions,
+  createDefaultChatRooms,
+  type ChatMessageItem,
+  type ChatRoomSummary,
+  type LocalRoomStore,
+} from '@/mock/chatData';
 import { PATHS } from '@/router/paths';
 import './ChatPage.scss';
 
 const WS_CHAT_URL = 'ws://localhost:3003';
 const LOCAL_CHAT_KEY = 'verde_realtime_chat_rooms';
 
-interface ChatMessageItem {
-  id: string;
-  roomId: string;
-  senderRole: 'customer' | 'admin';
-  senderName: string;
-  senderEmail: string;
-  content: string;
-  createdAt: string;
-}
-
-interface ChatRoomSummary {
-  roomId: string;
-  customerName: string;
-  customerEmail: string;
-  messageCount: number;
-  lastMessageText: string;
-  lastMessageTime: string;
-}
-
-interface LocalRoomStore {
-  [roomId: string]: {
-    roomId: string;
-    customerName: string;
-    customerEmail: string;
-    messages: ChatMessageItem[];
-  };
-}
-
 interface ChatPageProps {
   mode: 'customer' | 'admin';
-}
-
-const quickSuggestions = [
-  'Tôi muốn hỏi báo giá may 50 áo polo đồng phục',
-  'Xưởng có hỗ trợ gửi mẫu vải thực tế không?',
-  'Kiểm tra giúp tôi tiến độ sản xuất đơn hàng',
-  'Tư vấn chọn size và bảng màu vải công sở',
-];
-
-function createInitialLocalStore(): LocalRoomStore {
-  const defaultRoomId = 'demo@verde.vn';
-  const now = new Date();
-  return {
-    [defaultRoomId]: {
-      roomId: defaultRoomId,
-      customerName: 'Nguyễn Minh Quân',
-      customerEmail: defaultRoomId,
-      messages: [
-        {
-          id: 'local-seed-1',
-          roomId: defaultRoomId,
-          senderRole: 'admin',
-          senderName: 'Quản trị viên VERDE',
-          senderEmail: 'admin@verde.vn',
-          content: 'Xin chào anh Quân! Xưởng may đồng phục VERDE có thể hỗ trợ anh tư vấn mẫu áo hoặc báo giá nào hôm nay ạ?',
-          createdAt: new Date(now.getTime() - 10 * 60 * 1000).toISOString(),
-        },
-      ],
-    },
-  };
 }
 
 function readLocalStore(): LocalRoomStore {
   try {
     const raw = window.localStorage.getItem(LOCAL_CHAT_KEY);
     if (!raw) {
-      const seeded = createInitialLocalStore();
+      const seeded = createDefaultChatRooms();
       window.localStorage.setItem(LOCAL_CHAT_KEY, JSON.stringify(seeded));
       return seeded;
     }
     return JSON.parse(raw) as LocalRoomStore;
   } catch {
-    return createInitialLocalStore();
+    return createDefaultChatRooms();
   }
 }
 
@@ -558,7 +507,7 @@ export default function ChatPage(props: ChatPageProps) {
 
             {mode === 'customer' ? (
               <div className="chat-quick-replies">
-                {quickSuggestions.map(function (suggestion, index) {
+                {chatQuickSuggestions.map(function (suggestion, index) {
                   return (
                     <button
                       key={index}

@@ -10,7 +10,7 @@ import {
   parseStoredUserProfile,
   userProfileStorageKey,
 } from '@/utils/userProfile';
-import './ProductsPage.scss';
+import '@/pages/ProductsPage/ProductsPage.scss';
 import './UserProfilePage.scss';
 
 type SaveStatus = {

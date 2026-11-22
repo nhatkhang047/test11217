@@ -63,3 +63,25 @@ export const mockPaymentOrder: PaymentOrder = {
   },
 };
 
+
+export interface PaymentMethodOption {
+  id: string;
+  title: string;
+  description: string;
+  iconClass: string;
+}
+
+export const paymentMethodOptions: PaymentMethodOption[] = [
+  {
+    id: 'bank',
+    title: 'Chuyển khoản ngân hàng',
+    description: 'Ủy nhiệm chi / Mobile Banking đối soát tự động',
+    iconClass: 'fa-solid fa-building-columns',
+  },
+  {
+    id: 'vietqr',
+    title: 'Quét mã VietQR',
+    description: 'Tự động điền số tiền và mã đơn hàng chính xác',
+    iconClass: 'fa-solid fa-qrcode',
+  },
+];

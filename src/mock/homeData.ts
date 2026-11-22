@@ -97,3 +97,39 @@ export const newArrivalsData: ProductItem[] = catalogProducts
 export const trendingProductsData: ProductItem[] = catalogProducts
   .slice(4, 10)
   .map(mapCatalogToHomeProduct);
+
+export interface HomeBenefitItem {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export const homeBenefits: HomeBenefitItem[] = [
+  {
+    icon: 'fa-solid fa-leaf',
+    title: 'Chất liệu chọn lọc',
+    description: 'Nhiều lựa chọn vải phù hợp với nhu cầu sử dụng và ngân sách.',
+  },
+  {
+    icon: 'fa-solid fa-pen-ruler',
+    title: 'Thiết kế theo yêu cầu',
+    description: 'Tư vấn màu sắc, kiểu dáng và vị trí in thêu logo doanh nghiệp.',
+  },
+  {
+    icon: 'fa-solid fa-circle-check',
+    title: 'Đồng bộ nhận diện',
+    description: 'Tạo hình ảnh chuyên nghiệp, thống nhất cho đội ngũ của bạn.',
+  },
+  {
+    icon: 'fa-solid fa-headset',
+    title: 'Hỗ trợ tận tâm',
+    description: 'Đồng hành từ khâu chọn mẫu đến khi hoàn tất đơn hàng.',
+  },
+];
+
+export const homeProcessSteps: [string, string, string][] = [
+  ['01', 'Tiếp nhận nhu cầu', 'Chia sẻ số lượng, mục đích sử dụng và phong cách mong muốn.'],
+  ['02', 'Tư vấn mẫu & chất liệu', 'Lựa chọn kiểu dáng, màu sắc, chất vải và phương án in thêu.'],
+  ['03', 'Xác nhận thiết kế', 'Thống nhất mẫu đồng phục và thông tin đơn hàng.'],
+  ['04', 'Hoàn thiện & giao hàng', 'Theo dõi tiến độ và nhận sản phẩm theo thỏa thuận.'],
+];

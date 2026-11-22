@@ -6,7 +6,7 @@ import Footer from '@/components/Footer/Footer';
 import { useFavorites } from '@/features/favorites/FavoritesContext';
 import { useAuth } from '@/features/auth/AuthContext';
 import { updateUserProfileApi } from '@/api';
-import { useAddressLocations } from '@/hooks/useAddressLocations';
+import { useAddressLocations } from './useAddressLocations';
 import type { ShippingAddress as Address } from '@/types/address';
 import type { UserProfile } from '@/types/userProfile';
 import { addressesStorageKey, formatShippingAddress, loadSavedAddresses } from '@/utils/addresses';

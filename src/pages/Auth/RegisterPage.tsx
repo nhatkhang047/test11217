@@ -19,7 +19,7 @@ export default function RegisterPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(function () {
-    document.title = 'Đăng ký | Đồng phục';
+    document.title = 'Đăng ký ';
   }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {

@@ -4,12 +4,12 @@ import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import OrderActions from '@/components/OrderActions/OrderActions';
 import ProductPagination from '@/components/ProductPagination/ProductPagination';
-import { orderStatusFilters, orderStatusLabels } from '@/constants/orders';
+import { orderStatusFilters, orderStatusLabels } from '@/features/orders/orderConstants';
 import { useOrders } from '@/features/orders/OrdersContext';
 import type { OrderStatusFilter } from '@/types/order';
 import { formatCartPrice } from '@/utils/cart';
 import { formatOrderDate, getFilteredOrders, getOrderTotals } from '@/utils/orders';
-import './ProductsPage.scss';
+import '@/pages/ProductsPage/ProductsPage.scss';
 import './OrdersPage.scss';
 
 export default function OrdersPage() {
