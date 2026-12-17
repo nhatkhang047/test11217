@@ -22,25 +22,25 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #64748b;
+  color: #8a8980;
   margin-bottom: 24px;
 
   a {
-    color: #64748b;
+    color: #8a8980;
     text-decoration: none;
 
     &:hover {
-      color: #0f172a;
+      color: #262925;
     }
   }
 
   .breadcrumb-separator {
-    color: #cbd5e1;
+    color: #d8d4ca;
     font-size: 11px;
   }
 
   .current-page {
-    color: #0f172a;
+    color: #262925;
     font-weight: 600;
   }
 }
@@ -54,8 +54,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #eef2eb;
-    color: #4a5a4c;
+    background: #eff2ec;
+    color: #465440;
     font-size: 11px;
     font-weight: 700;
     padding: 6px 14px;
@@ -68,7 +68,7 @@
     font-family: $font-family-serif;
     font-size: 36px;
     font-weight: 600;
-    color: #1e293b;
+    color: #55644e;
     margin: 0 0 12px 0;
     line-height: 1.3;
 
@@ -79,7 +79,7 @@
 
   .contact-hero-subtitle {
     font-size: 15px;
-    color: #64748b;
+    color: #8a8980;
     line-height: 1.6;
     margin: 0;
   }
@@ -101,7 +101,7 @@
 
   .contact-channel-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e8e5dd;
     border-radius: 16px;
     padding: 24px;
     display: flex;
@@ -124,19 +124,19 @@
         width: 44px;
         height: 44px;
         border-radius: 12px;
-        background: #f4f6f3;
+        background: #f1efe9;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #5c6e5e;
+        color: #55644e;
         font-size: 18px;
       }
 
       .channel-badge {
         font-size: 10px;
         font-weight: 700;
-        color: #b56c45;
-        background: #fdf5f0;
+        color: #b86b43;
+        background: #faf2ec;
         padding: 3px 8px;
         border-radius: 4px;
       }
@@ -145,13 +145,13 @@
     .channel-title {
       font-size: 15px;
       font-weight: 700;
-      color: #0f172a;
+      color: #262925;
       margin: 0 0 4px 0;
     }
 
     .channel-subtitle {
       font-size: 12px;
-      color: #64748b;
+      color: #8a8980;
       margin: 0 0 14px 0;
       line-height: 1.4;
     }
@@ -159,7 +159,7 @@
     .channel-value {
       font-size: 15px;
       font-weight: 800;
-      color: #0f172a;
+      color: #262925;
       margin-top: auto;
       margin-bottom: 16px;
       display: block;
@@ -171,9 +171,9 @@
       justify-content: space-between;
       padding: 10px 14px;
       border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      color: #1e293b;
+      background: #faf9f5;
+      border: 1px solid #e8e5dd;
+      color: #55644e;
       font-size: 12px;
       font-weight: 600;
       text-decoration: none;
@@ -185,8 +185,8 @@
       }
 
       &:hover {
-        background: #1e293b;
-        border-color: #1e293b;
+        background: #55644e;
+        border-color: #55644e;
         color: #ffffff;
 
         i {
@@ -200,17 +200,13 @@
 .contact-layout-split {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
-  margin-bottom: 48px;
-
-  @include responsive-lg {
-    grid-template-columns: 1.4fr 1fr;
-  }
+  max-width: 860px;
+  margin: 0 auto 48px;
 }
 
 .contact-form-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e8e5dd;
   border-radius: 16px;
   padding: 32px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
@@ -235,25 +231,25 @@
     .success-title {
       font-size: 22px;
       font-weight: 700;
-      color: #0f172a;
+      color: #262925;
       margin: 0 0 10px 0;
     }
 
     .success-message {
       font-size: 14px;
-      color: #64748b;
+      color: #8a8980;
       line-height: 1.6;
       max-width: 540px;
       margin: 0 auto 24px auto;
 
       strong {
-        color: #0f172a;
+        color: #262925;
       }
     }
 
     .success-summary-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf9f5;
+      border: 1px solid #e8e5dd;
       border-radius: 10px;
       padding: 16px 20px;
       max-width: 440px;
@@ -269,11 +265,11 @@
         font-size: 13px;
 
         span {
-          color: #64748b;
+          color: #8a8980;
         }
 
         strong {
-          color: #0f172a;
+          color: #262925;
         }
       }
     }
@@ -284,17 +280,17 @@
       gap: 8px;
       padding: 12px 24px;
       border-radius: 8px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e8e5dd;
       background: #ffffff;
-      color: #475569;
+      color: #5e615b;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
 
       &:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: #f1efe9;
+        color: #262925;
       }
     }
   }
@@ -305,7 +301,7 @@
     .form-badge {
       font-size: 10px;
       font-weight: 700;
-      color: #5c6e5e;
+      color: #55644e;
       letter-spacing: 1px;
       display: block;
       margin-bottom: 6px;
@@ -314,13 +310,13 @@
     .form-title {
       font-size: 20px;
       font-weight: 700;
-      color: #0f172a;
+      color: #262925;
       margin: 0 0 6px 0;
     }
 
     .form-subtitle {
       font-size: 13px;
-      color: #64748b;
+      color: #8a8980;
       line-height: 1.5;
       margin: 0;
     }
@@ -362,7 +358,7 @@
       .field-label {
         font-size: 12px;
         font-weight: 600;
-        color: #334155;
+        color: #2c3230;
 
         .required-star {
           color: #dc2626;
@@ -375,9 +371,9 @@
         width: 100%;
         padding: 10px 14px;
         border-radius: 8px;
-        border: 1px solid #cbd5e1;
+        border: 1px solid #d8d4ca;
         background: #ffffff;
-        color: #0f172a;
+        color: #262925;
         font-size: 13px;
         outline: none;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -387,7 +383,7 @@
         }
 
         &:focus {
-          border-color: #5c6e5e;
+          border-color: #55644e;
           box-shadow: 0 0 0 3px rgba(92, 110, 94, 0.15);
         }
       }
@@ -406,7 +402,7 @@
       padding: 14px 20px;
       border-radius: 8px;
       border: none;
-      background: #1e293b;
+      background: #55644e;
       color: #ffffff;
       font-size: 14px;
       font-weight: 600;
@@ -415,7 +411,7 @@
       transition: background-color 0.2s ease;
 
       &:hover {
-        background: #0f172a;
+        background: #262925;
       }
     }
 
@@ -439,7 +435,7 @@
 
   .highlights-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e8e5dd;
     border-radius: 16px;
     padding: 28px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
@@ -447,7 +443,7 @@
     .card-badge {
       font-size: 10px;
       font-weight: 700;
-      color: #b56c45;
+      color: #b86b43;
       letter-spacing: 1px;
       display: block;
       margin-bottom: 6px;
@@ -456,7 +452,7 @@
     .card-title {
       font-size: 18px;
       font-weight: 700;
-      color: #0f172a;
+      color: #262925;
       margin: 0 0 18px 0;
     }
 
@@ -474,11 +470,11 @@
           width: 36px;
           height: 36px;
           border-radius: 8px;
-          background: #f4f6f3;
+          background: #f1efe9;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #5c6e5e;
+          color: #55644e;
           font-size: 15px;
           flex-shrink: 0;
         }
@@ -486,13 +482,13 @@
         .highlight-title {
           font-size: 13px;
           font-weight: 700;
-          color: #0f172a;
+          color: #262925;
           margin: 0 0 2px 0;
         }
 
         .highlight-desc {
           font-size: 12px;
-          color: #64748b;
+          color: #8a8980;
           margin: 0;
           line-height: 1.4;
         }
@@ -501,7 +497,7 @@
   }
 
   .direct-call-box {
-    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    background: linear-gradient(135deg, #55644e 0%, #262925 100%);
     border-radius: 16px;
     padding: 26px;
     color: #ffffff;
@@ -524,7 +520,7 @@
 
     .direct-call-desc {
       font-size: 12px;
-      color: #cbd5e1;
+      color: #d8d4ca;
       margin: 0 0 16px 0;
       line-height: 1.4;
     }
@@ -541,7 +537,7 @@
         gap: 8px;
         padding: 12px;
         border-radius: 8px;
-        background: #b56c45;
+        background: #b86b43;
         color: #ffffff;
         font-size: 13px;
         font-weight: 600;
@@ -549,7 +545,7 @@
         transition: background-color 0.2s ease;
 
         &:hover {
-          background: #9d5a37;
+          background: #9a632e;
         }
       }
 
@@ -578,7 +574,7 @@
 
 .showroom-map-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e8e5dd;
   border-radius: 16px;
   padding: 28px;
   margin-bottom: 48px;
@@ -595,7 +591,7 @@
     .showroom-badge {
       font-size: 10px;
       font-weight: 700;
-      color: #5c6e5e;
+      color: #55644e;
       letter-spacing: 1px;
       display: block;
       margin-bottom: 6px;
@@ -604,13 +600,13 @@
     .showroom-heading {
       font-size: 20px;
       font-weight: 700;
-      color: #0f172a;
+      color: #262925;
       margin: 0 0 6px 0;
     }
 
     .showroom-subheading {
       font-size: 13px;
-      color: #64748b;
+      color: #8a8980;
       margin: 0;
       max-width: 650px;
       line-height: 1.5;
@@ -626,17 +622,17 @@
         gap: 6px;
         padding: 8px 18px;
         border-radius: 20px;
-        border: 1px solid #e2e8f0;
-        background: #f8fafc;
-        color: #475569;
+        border: 1px solid #e8e5dd;
+        background: #faf9f5;
+        color: #5e615b;
         font-size: 12px;
         font-weight: 600;
         cursor: pointer;
         transition: all 0.2s ease;
 
         &.active {
-          background: #1e293b;
-          border-color: #1e293b;
+          background: #55644e;
+          border-color: #55644e;
           color: #ffffff;
         }
       }
@@ -653,8 +649,8 @@
     }
 
     .location-detail-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf9f5;
+      border: 1px solid #e8e5dd;
       border-radius: 12px;
       padding: 24px;
       display: flex;
@@ -663,10 +659,10 @@
       .location-title {
         font-size: 16px;
         font-weight: 700;
-        color: #0f172a;
+        color: #262925;
         margin: 0 0 18px 0;
         padding-bottom: 12px;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e8e5dd;
       }
 
       .location-meta-list {
@@ -681,7 +677,7 @@
           gap: 12px;
 
           i {
-            color: #5c6e5e;
+            color: #55644e;
             font-size: 14px;
             margin-top: 3px;
           }
@@ -697,7 +693,7 @@
 
           .meta-text {
             font-size: 13px;
-            color: #334155;
+            color: #2c3230;
             margin: 0;
             line-height: 1.4;
           }
@@ -713,15 +709,15 @@
         padding: 10px 16px;
         border-radius: 8px;
         background: #ffffff;
-        border: 1px solid #cbd5e1;
-        color: #1e293b;
+        border: 1px solid #d8d4ca;
+        color: #55644e;
         font-size: 12px;
         font-weight: 600;
         text-decoration: none;
         transition: all 0.2s ease;
 
         &:hover {
-          background: #f1f5f9;
+          background: #f1efe9;
           border-color: #94a3b8;
         }
       }
@@ -731,7 +727,7 @@
       border-radius: 12px;
       overflow: hidden;
       min-height: 280px;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e8e5dd;
 
       iframe {
         display: block;
@@ -745,7 +741,7 @@
 
 .contact-faq-section {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e8e5dd;
   border-radius: 16px;
   padding: 32px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
@@ -756,7 +752,7 @@
     .faq-badge {
       font-size: 10px;
       font-weight: 700;
-      color: #b56c45;
+      color: #b86b43;
       letter-spacing: 1px;
       display: block;
       margin-bottom: 6px;
@@ -765,13 +761,13 @@
     .faq-heading {
       font-size: 20px;
       font-weight: 700;
-      color: #0f172a;
+      color: #262925;
       margin: 0 0 6px 0;
     }
 
     .faq-subheading {
       font-size: 13px;
-      color: #64748b;
+      color: #8a8980;
       margin: 0;
       line-height: 1.5;
     }
@@ -783,13 +779,13 @@
     gap: 12px;
 
     .faq-accordion-item {
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e8e5dd;
       border-radius: 10px;
       overflow: hidden;
       transition: border-color 0.15s ease;
 
       &.open {
-        border-color: #cbd5e1;
+        border-color: #d8d4ca;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
       }
 
@@ -801,7 +797,7 @@
         padding: 16px 20px;
         border: none;
         background: #ffffff;
-        color: #0f172a;
+        color: #262925;
         font-size: 14px;
         font-weight: 600;
         text-align: left;
@@ -812,17 +808,17 @@
           width: 24px;
           height: 24px;
           border-radius: 50%;
-          background: #f1f5f9;
+          background: #f1efe9;
           display: flex;
           align-items: center;
           justify-content: center;
           font-size: 11px;
-          color: #64748b;
+          color: #8a8980;
           flex-shrink: 0;
         }
 
         &:hover {
-          background: #f8fafc;
+          background: #faf9f5;
         }
       }
 
@@ -832,13 +828,66 @@
 
         .answer-text {
           font-size: 13px;
-          color: #475569;
+          color: #5e615b;
           line-height: 1.6;
           margin: 0;
           padding-top: 8px;
-          border-top: 1px solid #f1f5f9;
+          border-top: 1px solid #f1efe9;
         }
       }
     }
+  }
+}
+
+.success-action-group {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-recent-list {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e8e5dd;
+
+  h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #262925;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: #5e615b;
+  }
+}
+
+.contact-recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.btn-delete-contact {
+  border: none;
+  background: transparent;
+  color: #8a8980;
+  padding: 4px 6px;
+  cursor: pointer;
+  font-size: 13px;
+
+  &:hover {
+    color: #b83227;
   }
 }

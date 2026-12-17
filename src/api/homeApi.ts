@@ -3,10 +3,10 @@ import {
   newArrivalsData,
   trendingProductsData,
   benefitsData,
-  CollectionItem,
-  ProductItem,
-  BenefitItem,
-} from './homeData';
+  type CollectionItem,
+  type ProductItem,
+  type BenefitItem,
+} from '@/mock/homeData';
 
 export interface HomePageData {
   collections: CollectionItem[];
@@ -24,7 +24,7 @@ export function getHomePageData(): Promise<HomePageData> {
         trendingProducts: trendingProductsData,
         benefits: benefitsData,
       });
-    }, 400);
+    }, 300);
   });
 }
 
@@ -51,4 +51,3 @@ export function getTrendingProducts(): Promise<ProductItem[]> {
     }, 300);
   });
 }
-

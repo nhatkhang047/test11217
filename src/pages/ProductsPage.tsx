@@ -1,56 +1,121 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import ProductFilters from '@/components/ProductFilters/ProductFilters';
 import ProductCard from '@/components/ProductCard';
 import ProductPagination from '@/components/ProductPagination/ProductPagination';
+import { getProductList } from '@/api';
 import { productCategories } from '@/mock/catalogFilters';
 import { catalogProducts } from '@/mock/catalogProducts';
 import { getCatalogProducts } from '@/utils/catalog';
-import type { CatalogFilters } from '@/types/catalog';
+import type { CatalogFilters, CatalogProduct } from '@/types/catalog';
 import './ProductsPage.scss';
 
 export default function ProductsPage() {
   const productsPerPage = 8;
   const productsSectionRef = useRef<HTMLElement>(null);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [selectedCategoryId, setSelectedCategoryId] = useState('all');
-  const [filters, setFilters] = useState<CatalogFilters>({
-    color: '',
-    material: '',
-    price: '',
-    size: '',
-    sortOrder: 'featured',
-    gridColumns: 4,
-  });
-  const selectedCategory = productCategories.find((category) => category.id === selectedCategoryId) ?? productCategories[0];
-  const visibleProducts = getCatalogProducts(catalogProducts, filters, selectedCategoryId);
-  const totalPages = Math.ceil(visibleProducts.length / productsPerPage);
-  const firstProductIndex = (currentPage - 1) * productsPerPage;
-  const productsOnCurrentPage = visibleProducts.slice(firstProductIndex, firstProductIndex + productsPerPage);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [productList, setProductList] = useState<CatalogProduct[]>(catalogProducts);
+  const [gridColumns, setGridColumns] = useState<2 | 4>(4);
 
-  useEffect(() => {
+  const selectedCategoryId = searchParams.get('category') || 'all';
+  const rawPage = Number(searchParams.get('page'));
+  let currentPage = 1;
+  if (Number.isInteger(rawPage) && rawPage >= 1) {
+    currentPage = rawPage;
+  }
+
+  const filters: CatalogFilters = {
+    color: searchParams.get('color') || '',
+    material: searchParams.get('material') || '',
+    price: searchParams.get('price') || '',
+    size: searchParams.get('size') || '',
+    sortOrder: searchParams.get('sort') || 'featured',
+    gridColumns: gridColumns,
+  };
+
+  useEffect(function () {
     document.title = 'Cửa hàng | VERDE';
+
+    let isActive = true;
+    getProductList().then(function (fetchedProducts) {
+      if (isActive && fetchedProducts.length > 0) {
+        setProductList(fetchedProducts);
+      }
+    });
+
+    return function () {
+      isActive = false;
+    };
   }, []);
 
+  let selectedCategory = productCategories[0];
+  for (let index = 0; index < productCategories.length; index++) {
+    if (productCategories[index].id === selectedCategoryId) {
+      selectedCategory = productCategories[index];
+      break;
+    }
+  }
+
+  const visibleProducts = getCatalogProducts(productList, filters, selectedCategoryId);
+  const totalPages = Math.max(1, Math.ceil(visibleProducts.length / productsPerPage));
+
+  if (currentPage > totalPages) {
+    currentPage = totalPages;
+  }
+
+  const firstProductIndex = (currentPage - 1) * productsPerPage;
+  const productsOnCurrentPage = visibleProducts.slice(
+    firstProductIndex,
+    firstProductIndex + productsPerPage
+  );
+
+  function updateQueryParams(nextValues: Record<string, string>) {
+    const nextParams = new URLSearchParams(searchParams);
+
+    const keys = Object.keys(nextValues);
+    for (let index = 0; index < keys.length; index++) {
+      const key = keys[index];
+      const value = nextValues[key];
+
+      if (value === '' || (key === 'category' && value === 'all') || (key === 'sort' && value === 'featured') || (key === 'page' && value === '1')) {
+        nextParams.delete(key);
+      } else {
+        nextParams.set(key, value);
+      }
+    }
+
+    setSearchParams(nextParams);
+  }
+
   function handleCategoryChange(categoryId: string) {
-    setSelectedCategoryId(categoryId);
-    setCurrentPage(1);
+    updateQueryParams({
+      category: categoryId,
+      page: '1',
+    });
   }
 
   function handleFiltersChange(nextFilters: CatalogFilters) {
-    if (
+    setGridColumns(nextFilters.gridColumns);
+
+    const isFilterChanged =
       nextFilters.color !== filters.color ||
       nextFilters.material !== filters.material ||
       nextFilters.price !== filters.price ||
       nextFilters.size !== filters.size ||
-      nextFilters.sortOrder !== filters.sortOrder
-    ) {
-      setCurrentPage(1);
-    }
+      nextFilters.sortOrder !== filters.sortOrder;
 
-    setFilters(nextFilters);
+    if (isFilterChanged) {
+      updateQueryParams({
+        color: nextFilters.color,
+        material: nextFilters.material,
+        price: nextFilters.price,
+        size: nextFilters.size,
+        sort: nextFilters.sortOrder,
+        page: '1',
+      });
+    }
   }
 
   function handlePageChange(page: number) {
@@ -58,8 +123,13 @@ export default function ProductsPage() {
       return;
     }
 
-    setCurrentPage(page);
-    productsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateQueryParams({
+      page: String(page),
+    });
+
+    if (productsSectionRef.current) {
+      productsSectionRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   return (
@@ -69,49 +139,72 @@ export default function ProductsPage() {
       <main className="catalog-main">
         <nav className="catalog-breadcrumb" aria-label="Đường dẫn trang">
           <ol>
-            <li><Link to="/">Trang chủ</Link></li>
-            <li><Link to="/san-pham">Cửa hàng</Link></li>
+            <li>
+              <Link to="/">Trang chủ</Link>
+            </li>
+            <li>
+              <Link to="/san-pham">Cửa hàng</Link>
+            </li>
             <li aria-current="page">
               <h1>
-                {selectedCategoryId === 'all' ? 'Tất cả sản phẩm tuyển chọn' : selectedCategory.name} ({visibleProducts.length} mẫu)
+                {selectedCategoryId === 'all'
+                  ? 'Tất cả sản phẩm tuyển chọn'
+                  : selectedCategory.name}{' '}
+                ({visibleProducts.length} mẫu)
               </h1>
             </li>
           </ol>
         </nav>
 
         <div className="catalog-categories" role="group" aria-label="Danh mục sản phẩm">
-          {productCategories.map((category) => (
-            <button
-              className="catalog-category"
-              key={category.id}
-              type="button"
-              aria-pressed={selectedCategoryId === category.id}
-              onClick={() => handleCategoryChange(category.id)}
-            >
-              {category.name}<span>({category.count})</span>
-            </button>
-          ))}
+          {productCategories.map(function (category) {
+            return (
+              <button
+                className="catalog-category"
+                key={category.id}
+                type="button"
+                aria-pressed={selectedCategoryId === category.id}
+                onClick={function () {
+                  handleCategoryChange(category.id);
+                }}
+              >
+                {category.name}
+                <span>({category.count})</span>
+              </button>
+            );
+          })}
         </div>
 
         <ProductFilters filters={filters} onChange={handleFiltersChange} />
 
-        <section className="catalog-products" ref={productsSectionRef} aria-label="Danh sách sản phẩm">
+        <section
+          className="catalog-products"
+          ref={productsSectionRef}
+          aria-label="Danh sách sản phẩm"
+        >
           {visibleProducts.length > 0 ? (
             <>
-              <div className={`catalog-product-grid catalog-product-grid--${filters.gridColumns}-columns`}>
-                {productsOnCurrentPage.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    id={product.id}
-                    image={product.image}
-                    name={product.name}
-                    price={product.price}
-                    colors={product.colors}
-                    sizes={product.sizes}
-                    priceValue={product.priceValue}
-                  />
-                ))}
+              <div
+                className={`catalog-product-grid catalog-product-grid--${filters.gridColumns}-columns`}
+              >
+                {productsOnCurrentPage.map(function (product) {
+                  return (
+                    <ProductCard
+                      key={product.id}
+                      id={product.id}
+                      image={product.image}
+                      name={product.name}
+                      price={product.price}
+                      colors={product.colors}
+                      sizes={product.sizes}
+                      priceValue={product.priceValue}
+                      category={product.category}
+                      material={product.material}
+                    />
+                  );
+                })}
               </div>
+
               <ProductPagination
                 currentPage={currentPage}
                 totalItems={visibleProducts.length}

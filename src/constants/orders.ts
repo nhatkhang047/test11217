@@ -20,6 +20,7 @@ export const orderStatusFilters: { value: OrderStatusFilter; label: string }[] =
 export const orderPaymentMethodLabels: Record<OrderPaymentMethod, string> = {
   cod: 'Thanh toán khi nhận hàng',
   bank_transfer: 'Chuyển khoản ngân hàng',
+  vnpay: 'Thanh toán VNPay Sandbox',
 };
 
 export const orderPaymentStatusLabels: Record<OrderPaymentStatus, string> = {

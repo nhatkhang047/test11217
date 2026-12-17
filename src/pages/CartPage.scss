@@ -30,7 +30,7 @@
   }
 
   > a {
-    color: #52634b;
+    color: #55644e;
     font-size: 13px;
 
     span {
@@ -58,8 +58,8 @@
 
   th {
     padding: 14px 10px;
-    border-top: 1px solid #e6e3dd;
-    border-bottom: 1px solid #e6e3dd;
+    border-top: 1px solid #e8e5dd;
+    border-bottom: 1px solid #e8e5dd;
     color: #959185;
     font-size: 10px;
     font-weight: 500;
@@ -70,7 +70,7 @@
 
   td {
     padding: 24px 10px;
-    border-bottom: 1px solid #e6e3dd;
+    border-bottom: 1px solid #e8e5dd;
     vertical-align: middle;
   }
 
@@ -93,7 +93,7 @@
     height: 112px;
     flex-shrink: 0;
     object-fit: cover;
-    background: #eeece5;
+    background: #f1efe9;
   }
 
   h2 {
@@ -145,10 +145,10 @@
     width: 32px;
     height: 34px;
     flex-shrink: 0;
-    color: #5a694f;
+    color: #465440;
 
     &:hover:not(:disabled) {
-      background: #edf0e6;
+      background: #eff2ec;
     }
 
     &:disabled {
@@ -224,7 +224,7 @@
     border-top: 1px solid #d9ddcf;
 
     dt {
-      color: #424d39;
+      color: #262925;
     }
 
     dd {
@@ -251,12 +251,12 @@
   justify-content: center;
   min-height: 44px;
   padding: 12px 24px;
-  background: #52664b;
+  background: #55644e;
   color: #fff;
   font-size: 13px;
 
   &:hover {
-    background: #3d5038;
+    background: #465440;
   }
 }
 
@@ -265,7 +265,7 @@
   flex-direction: column;
   align-items: center;
   padding: 64px 24px 80px;
-  border-top: 1px solid #e6e3dd;
+  border-top: 1px solid #e8e5dd;
   text-align: center;
 
   &__icon {
@@ -275,8 +275,8 @@
     height: 72px;
     margin-bottom: 24px;
     border-radius: 50%;
-    background: #edf0e6;
-    color: #6f8063;
+    background: #eff2ec;
+    color: #465440;
 
     svg {
       width: 30px;
@@ -306,4 +306,9 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+.cart-edit-design {
+  display: inline-block;
+  margin-top: 6px;
+  text-decoration: underline;
 }

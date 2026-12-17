@@ -3,11 +3,11 @@
   flex-direction: column;
   min-width: 1120px;
   min-height: 100vh;
-  background: #faf9f6;
-  color: #42443c;
+  background: #faf9f5;
+  color: #262925;
 
   :is(a, button, select):focus-visible {
-    outline: 2px solid #718567;
+    outline: 2px solid #465440;
     outline-offset: 3px;
   }
 }
@@ -46,7 +46,7 @@
   }
 
   a:hover {
-    color: #52634b;
+    color: #465440;
   }
 }
 
@@ -77,17 +77,17 @@
   }
 
   &:hover {
-    border-color: #8e9c85;
-    background: #f1f3ed;
+    border-color: #465440;
+    background: #eff2ec;
   }
 
   &[aria-pressed='true'] {
-    border-color: #566a4f;
-    background: #566a4f;
+    border-color: #55644e;
+    background: #55644e;
     color: #fff;
 
     span {
-      color: #dce2d7;
+      color: #b7c9c0;
     }
   }
 }
@@ -138,7 +138,7 @@
         color: #7a8072;
 
         &.active {
-          color: #566a4f;
+          color: #d9383a;
         }
       }
     }
@@ -168,7 +168,7 @@
           border: 1px solid #33352e14;
 
           &.active {
-            outline-color: #6f7e63;
+            outline-color: #465440;
           }
         }
       }

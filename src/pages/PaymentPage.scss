@@ -22,25 +22,25 @@
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #64748b;
+  color: #8a8980;
   margin-bottom: 20px;
 
   a {
-    color: #64748b;
+    color: #8a8980;
     text-decoration: none;
 
     &:hover {
-      color: #0f172a;
+      color: #262925;
     }
   }
 
   .breadcrumb-separator {
-    color: #cbd5e1;
+    color: #d8d4ca;
     font-size: 11px;
   }
 
   .current-page {
-    color: #0f172a;
+    color: #262925;
     font-weight: 600;
   }
 }
@@ -56,7 +56,7 @@
     font-family: $font-family-serif;
     font-size: 32px;
     font-weight: 600;
-    color: #1e293b;
+    color: #55644e;
     margin: 0;
   }
 
@@ -82,8 +82,8 @@
   }
 
   .order-number-badge {
-    background: #f1f5f9;
-    color: #475569;
+    background: #f1efe9;
+    color: #5e615b;
     font-size: 11px;
     font-weight: 600;
     padding: 4px 10px;
@@ -108,7 +108,7 @@
 
 .payment-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #e8e5dd;
   border-radius: 12px;
   padding: 24px;
   margin-bottom: 24px;
@@ -126,14 +126,14 @@
       gap: 10px;
 
       i {
-        color: #475569;
+        color: #5e615b;
         font-size: 16px;
       }
 
       h3 {
         font-size: 16px;
         font-weight: 600;
-        color: #0f172a;
+        color: #262925;
         margin: 0;
       }
     }
@@ -141,12 +141,12 @@
     .contract-code {
       font-size: 12px;
       font-weight: 600;
-      color: #64748b;
+      color: #8a8980;
     }
 
     .auto-verify-tag {
       font-size: 12px;
-      color: #64748b;
+      color: #8a8980;
     }
   }
 }
@@ -162,14 +162,14 @@
   }
 
   .summary-box {
-    background: #f8fafc;
+    background: #faf9f5;
     border-radius: 8px;
     padding: 14px 16px;
 
     .summary-label {
       font-size: 11px;
       font-weight: 600;
-      color: #64748b;
+      color: #8a8980;
       letter-spacing: 0.5px;
       display: block;
     }
@@ -177,7 +177,7 @@
     .summary-value {
       font-size: 18px;
       font-weight: 700;
-      color: #0f172a;
+      color: #262925;
       margin-top: 4px;
       display: block;
 
@@ -195,14 +195,14 @@
     display: flex;
     justify-content: space-between;
     font-size: 12px;
-    color: #64748b;
+    color: #8a8980;
     margin-bottom: 8px;
   }
 
   .progress-track {
     position: relative;
     height: 6px;
-    background: #e2e8f0;
+    background: #e8e5dd;
     border-radius: 3px;
 
     .progress-fill {
@@ -224,16 +224,16 @@
 .payment-alert-info {
   display: flex;
   gap: 12px;
-  background: #f8fafc;
+  background: #faf9f5;
   border-radius: 8px;
   padding: 12px 16px;
   align-items: flex-start;
-  color: #475569;
+  color: #5e615b;
   font-size: 13px;
   line-height: 1.5;
 
   i {
-    color: #64748b;
+    color: #8a8980;
     margin-top: 3px;
     font-size: 15px;
   }
@@ -253,7 +253,7 @@
   }
 
   .option-item {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e8e5dd;
     border-radius: 12px;
     padding: 18px 20px;
     display: flex;
@@ -263,9 +263,9 @@
     transition: all 0.2s ease;
 
     &.active {
-      border-color: #0f172a;
-      background: #f8fafc;
-      box-shadow: 0 0 0 1px #0f172a;
+      border-color: #262925;
+      background: #faf9f5;
+      box-shadow: 0 0 0 1px #262925;
     }
 
     .option-radio {
@@ -275,20 +275,20 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        border: 2px solid #cbd5e1;
+        border: 2px solid #d8d4ca;
         display: flex;
         align-items: center;
         justify-content: center;
 
         &.checked {
-          border-color: #0f172a;
+          border-color: #262925;
 
           &::after {
             content: '';
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #0f172a;
+            background: #262925;
           }
         }
       }
@@ -307,12 +307,12 @@
         .option-title {
           font-size: 14px;
           font-weight: 600;
-          color: #0f172a;
+          color: #262925;
           margin: 0;
         }
 
         .badge-recommend {
-          background: #1e293b;
+          background: #55644e;
           color: #ffffff;
           font-size: 10px;
           font-weight: 600;
@@ -321,8 +321,8 @@
         }
 
         .badge-vat {
-          background: #f1f5f9;
-          color: #475569;
+          background: #f1efe9;
+          color: #5e615b;
           font-size: 10px;
           font-weight: 600;
           padding: 2px 8px;
@@ -333,13 +333,13 @@
       .option-amount {
         font-size: 20px;
         font-weight: 700;
-        color: #0f172a;
+        color: #262925;
         margin-bottom: 8px;
       }
 
       .option-description {
         font-size: 12px;
-        color: #64748b;
+        color: #8a8980;
         line-height: 1.5;
         margin: 0;
       }
@@ -353,11 +353,11 @@
   gap: 14px;
 
   @include responsive-sm {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .method-item {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e8e5dd;
     border-radius: 10px;
     padding: 16px;
     cursor: pointer;
@@ -365,9 +365,9 @@
     transition: all 0.2s ease;
 
     &.active {
-      border-color: #0f172a;
-      background: #f8fafc;
-      box-shadow: 0 0 0 1px #0f172a;
+      border-color: #262925;
+      background: #faf9f5;
+      box-shadow: 0 0 0 1px #262925;
     }
 
     .method-top {
@@ -378,26 +378,26 @@
 
       .method-icon {
         font-size: 18px;
-        color: #1e293b;
+        color: #55644e;
       }
 
       .method-radio {
         width: 16px;
         height: 16px;
         border-radius: 50%;
-        border: 2px solid #cbd5e1;
+        border: 2px solid #d8d4ca;
         position: relative;
         display: inline-block;
 
         &.checked {
-          border-color: #0f172a;
+          border-color: #262925;
 
           &::after {
             content: '';
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #0f172a;
+            background: #262925;
             position: absolute;
             top: 2px;
             left: 2px;
@@ -409,13 +409,13 @@
     .method-title {
       font-size: 13px;
       font-weight: 600;
-      color: #0f172a;
+      color: #262925;
       margin: 0 0 4px 0;
     }
 
     .method-desc {
       font-size: 11px;
-      color: #64748b;
+      color: #8a8980;
       line-height: 1.4;
       margin: 0;
     }
@@ -442,14 +442,14 @@
         font-size: 13px;
         font-weight: 500;
         border-radius: 6px;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #e8e5dd;
         background: #ffffff;
-        color: #475569;
+        color: #5e615b;
         cursor: pointer;
 
         &.active {
-          border-color: #cbd5e1;
-          color: #0f172a;
+          border-color: #d8d4ca;
+          color: #262925;
           font-weight: 600;
           box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
         }
@@ -482,7 +482,7 @@
 
   .bank-info-box {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e8e5dd;
     border-radius: 12px;
     padding: 22px;
 
@@ -491,7 +491,7 @@
       justify-content: space-between;
       align-items: flex-start;
       padding-bottom: 16px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1efe9;
       margin-bottom: 16px;
 
       .bank-meta-label {
@@ -504,20 +504,20 @@
       .bank-meta-name {
         font-size: 14px;
         font-weight: 700;
-        color: #0f172a;
+        color: #262925;
         margin: 2px 0;
       }
 
       .bank-meta-branch {
         font-size: 12px;
-        color: #64748b;
+        color: #8a8980;
         margin: 0;
       }
 
       .bank-logo-icon {
         width: 38px;
         height: 38px;
-        background: #f1f5f9;
+        background: #f1efe9;
         border-radius: 8px;
         display: flex;
         align-items: center;
@@ -542,13 +542,13 @@
       .field-value-strong {
         font-size: 13px;
         font-weight: 700;
-        color: #0f172a;
+        color: #262925;
       }
     }
 
     .copyable-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+      background: #faf9f5;
+      border: 1px solid #e8e5dd;
       border-radius: 8px;
       padding: 12px 14px;
       display: flex;
@@ -568,7 +568,7 @@
       .copyable-number {
         font-size: 16px;
         font-weight: 700;
-        color: #0f172a;
+        color: #262925;
         display: block;
         letter-spacing: 0.5px;
 
@@ -584,7 +584,7 @@
       }
 
       .copy-button {
-        background: #1e293b;
+        background: #55644e;
         color: #ffffff;
         border: none;
         border-radius: 6px;
@@ -628,7 +628,7 @@
 
   .qr-code-box {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e8e5dd;
     border-radius: 12px;
     padding: 22px;
     display: flex;
@@ -646,7 +646,7 @@
       .vietqr-brand {
         font-size: 11px;
         font-weight: 800;
-        color: #0f172a;
+        color: #262925;
         letter-spacing: 0.5px;
       }
 
@@ -668,7 +668,7 @@
     .qr-image-wrapper {
       padding: 10px;
       background: #ffffff;
-      border: 1px solid #e2e8f0;
+      border: 1px solid #e8e5dd;
       border-radius: 8px;
       margin-bottom: 16px;
 
@@ -686,7 +686,7 @@
       .qr-instruction {
         font-size: 11px;
         font-weight: 600;
-        color: #64748b;
+        color: #8a8980;
         letter-spacing: 0.5px;
         display: block;
       }
@@ -713,9 +713,9 @@
         justify-content: center;
         gap: 6px;
         font-size: 11px;
-        color: #64748b;
+        color: #8a8980;
         padding-top: 10px;
-        border-top: 1px solid #f1f5f9;
+        border-top: 1px solid #f1efe9;
       }
     }
   }
@@ -727,23 +727,23 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: #faf9f5;
+    border: 1px solid #e8e5dd;
     border-radius: 20px;
     padding: 8px 14px;
     font-size: 11px;
-    color: #475569;
+    color: #5e615b;
     margin-bottom: 16px;
     text-align: center;
 
     i {
-      color: #64748b;
+      color: #8a8980;
     }
   }
 
   .order-summary-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e8e5dd;
     border-radius: 12px;
     padding: 22px;
     margin-bottom: 16px;
@@ -758,15 +758,15 @@
       .summary-title {
         font-size: 16px;
         font-weight: 700;
-        color: #0f172a;
+        color: #262925;
         margin: 0;
       }
 
       .order-code-tag {
         font-size: 11px;
         font-weight: 600;
-        color: #64748b;
-        background: #f1f5f9;
+        color: #8a8980;
+        background: #f1efe9;
         padding: 3px 8px;
         border-radius: 4px;
       }
@@ -777,16 +777,16 @@
       gap: 14px;
       margin-bottom: 16px;
       padding-bottom: 16px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1efe9;
 
       .product-image-frame {
         width: 68px;
         height: 68px;
         border-radius: 8px;
         overflow: hidden;
-        background: #f8fafc;
+        background: #faf9f5;
         flex-shrink: 0;
-        border: 1px solid #e2e8f0;
+        border: 1px solid #e8e5dd;
 
         img {
           width: 100%;
@@ -802,13 +802,13 @@
         .product-title {
           font-size: 14px;
           font-weight: 700;
-          color: #0f172a;
+          color: #262925;
           margin: 0 0 2px 0;
         }
 
         .product-subtitle {
           font-size: 12px;
-          color: #64748b;
+          color: #8a8980;
           margin: 0 0 6px 0;
         }
 
@@ -817,7 +817,7 @@
           align-items: center;
           gap: 6px;
           font-size: 11px;
-          color: #475569;
+          color: #5e615b;
           margin-bottom: 8px;
 
           .color-circle {
@@ -825,7 +825,7 @@
             height: 10px;
             border-radius: 50%;
             background: #ffffff;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #d8d4ca;
           }
         }
 
@@ -833,10 +833,10 @@
           display: flex;
           justify-content: space-between;
           font-size: 12px;
-          color: #475569;
+          color: #5e615b;
 
           .price-text {
-            color: #64748b;
+            color: #8a8980;
           }
         }
       }
@@ -848,18 +848,18 @@
       gap: 8px;
       margin-bottom: 18px;
       padding-bottom: 16px;
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid #f1efe9;
 
       .spec-row {
         display: flex;
         align-items: flex-start;
         gap: 8px;
         font-size: 12px;
-        color: #475569;
+        color: #5e615b;
         line-height: 1.4;
 
         i {
-          color: #64748b;
+          color: #8a8980;
           margin-top: 2px;
           font-size: 13px;
         }
@@ -876,17 +876,17 @@
         display: flex;
         justify-content: space-between;
         font-size: 13px;
-        color: #64748b;
+        color: #8a8980;
 
         .cost-value {
           font-weight: 600;
-          color: #0f172a;
+          color: #262925;
         }
       }
     }
 
     .payment-due-box {
-      background: #f8fafc;
+      background: #faf9f5;
       border-radius: 8px;
       padding: 14px 16px;
       margin-bottom: 12px;
@@ -900,19 +900,19 @@
         .due-label {
           font-size: 12px;
           font-weight: 700;
-          color: #0f172a;
+          color: #262925;
         }
 
         .due-number {
           font-size: 18px;
           font-weight: 800;
-          color: #0f172a;
+          color: #262925;
         }
       }
 
       .due-subnote {
         font-size: 11px;
-        color: #64748b;
+        color: #8a8980;
         display: block;
       }
     }
@@ -924,7 +924,7 @@
         display: flex;
         justify-content: space-between;
         font-size: 12px;
-        color: #64748b;
+        color: #8a8980;
         margin-bottom: 4px;
 
         .remaining-number {
@@ -946,25 +946,25 @@
       align-items: flex-start;
       gap: 10px;
       font-size: 12px;
-      color: #475569;
+      color: #5e615b;
       line-height: 1.4;
       margin-bottom: 20px;
       cursor: pointer;
 
       input {
         margin-top: 2px;
-        accent-color: #0f172a;
+        accent-color: #262925;
       }
 
       strong {
-        color: #0f172a;
+        color: #262925;
       }
     }
 
     .btn-confirm-payment {
       width: 100%;
       padding: 14px;
-      background: #1e293b;
+      background: #55644e;
       color: #ffffff;
       border: none;
       border-radius: 8px;
@@ -979,7 +979,7 @@
       transition: background 0.2s ease;
 
       &:hover {
-        background: #0f172a;
+        background: #262925;
       }
 
       &:disabled {
@@ -991,8 +991,8 @@
     .btn-back-order {
       width: 100%;
       padding: 12px;
-      background: #f1f5f9;
-      color: #475569;
+      background: #f1efe9;
+      color: #5e615b;
       border: none;
       border-radius: 8px;
       font-size: 13px;
@@ -1005,14 +1005,14 @@
       transition: background 0.2s ease;
 
       &:hover {
-        background: #e2e8f0;
+        background: #e8e5dd;
       }
     }
   }
 
   .accounting-support-card {
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #e8e5dd;
     border-radius: 12px;
     padding: 16px 20px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
@@ -1023,7 +1023,7 @@
       align-items: center;
       font-size: 11px;
       font-weight: 600;
-      color: #64748b;
+      color: #8a8980;
       margin-bottom: 12px;
 
       .support-status {
@@ -1052,16 +1052,16 @@
         gap: 6px;
         padding: 8px 10px;
         border-radius: 6px;
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
+        background: #faf9f5;
+        border: 1px solid #e8e5dd;
         font-size: 11px;
         font-weight: 600;
-        color: #1e293b;
+        color: #55644e;
         text-decoration: none;
         transition: background 0.2s ease;
 
         &:hover {
-          background: #e2e8f0;
+          background: #e8e5dd;
         }
       }
     }
@@ -1075,12 +1075,195 @@
   justify-content: center;
   min-height: 400px;
   gap: 16px;
-  color: #64748b;
+  color: #8a8980;
 
   .loading-spinner {
     font-size: 32px;
-    color: #1e293b;
+    color: #55644e;
     animation: fa-spin 1s infinite linear;
   }
 }
 
+.bank-info-box.highlight-box,
+.qr-code-box.highlight-box {
+  border-color: #465440;
+  box-shadow: 0 0 0 1px #465440;
+}
+
+.online-gateway-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: #ffffff;
+  border: 1px solid #e8e5dd;
+  border-radius: 12px;
+  padding: 24px;
+
+  .online-gateway-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: #eff2ec;
+    color: #465440;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .online-gateway-body {
+    flex: 1;
+
+    h4 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+      color: #262925;
+    }
+
+    p {
+      margin: 0 0 14px 0;
+      font-size: 13px;
+      color: #8a8980;
+      line-height: 1.6;
+    }
+
+    .online-gateway-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: #faf9f5;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #5e615b;
+
+      strong {
+        font-size: 17px;
+        color: #b45309;
+      }
+    }
+  }
+}
+
+.payment-success-card {
+  max-width: 620px;
+  margin: 40px auto;
+  background: #ffffff;
+  border: 1px solid #e8e5dd;
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+
+  .payment-success-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #eef8f1;
+    color: #16a34a;
+    font-size: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+  }
+
+  h1 {
+    font-family: $font-family-serif;
+    font-size: 28px;
+    color: #55644e;
+    margin: 0 0 10px 0;
+  }
+
+  .payment-success-subtitle {
+    font-size: 14px;
+    color: #8a8980;
+    line-height: 1.6;
+    margin: 0 0 24px 0;
+  }
+
+  .payment-success-details {
+    background: #faf9f5;
+    border: 1px solid #e8e5dd;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #8a8980;
+
+      strong {
+        color: #262925;
+      }
+    }
+  }
+
+  .payment-success-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    .btn-primary-action,
+    .btn-secondary-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary-action {
+      border: none;
+      background: #55644e;
+      color: #ffffff;
+
+      &:hover {
+        background: #262925;
+      }
+    }
+
+    .btn-secondary-action {
+      border: 1px solid #d8d4ca;
+      background: #ffffff;
+      color: #334155;
+
+      &:hover {
+        background: #f1efe9;
+      }
+    }
+  }
+}
+
+
+.payment-error-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #fdecec;
+  border: 1px solid #f5c2c0;
+  color: #b42318;
+  font-size: 13px;
+  line-height: 1.5;
+
+  i {
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+}

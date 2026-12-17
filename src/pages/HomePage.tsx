@@ -1,295 +1,314 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
 import ProductCard from '@/components/ProductCard';
-import {
-  getHomePageData,
-  CollectionItem,
-  ProductItem,
-  BenefitItem,
-} from '@/mock';
+import { getProductList } from '@/api';
+import { catalogProducts } from '@/mock/catalogProducts';
+import type { CatalogProduct } from '@/types/catalog';
 import './HomePage.scss';
 
+const benefits = [
+  {
+    icon: 'fa-solid fa-leaf',
+    title: 'Chất liệu chọn lọc',
+    description: 'Nhiều lựa chọn vải phù hợp với nhu cầu sử dụng và ngân sách.',
+  },
+  {
+    icon: 'fa-solid fa-pen-ruler',
+    title: 'Thiết kế theo yêu cầu',
+    description: 'Tư vấn màu sắc, kiểu dáng và vị trí in thêu logo doanh nghiệp.',
+  },
+  {
+    icon: 'fa-solid fa-circle-check',
+    title: 'Đồng bộ nhận diện',
+    description: 'Tạo hình ảnh chuyên nghiệp, thống nhất cho đội ngũ của bạn.',
+  },
+  {
+    icon: 'fa-solid fa-headset',
+    title: 'Hỗ trợ tận tâm',
+    description: 'Đồng hành từ khâu chọn mẫu đến khi hoàn tất đơn hàng.',
+  },
+];
+
+const processSteps = [
+  ['01', 'Tiếp nhận nhu cầu', 'Chia sẻ số lượng, mục đích sử dụng và phong cách mong muốn.'],
+  ['02', 'Tư vấn mẫu & chất liệu', 'Lựa chọn kiểu dáng, màu sắc, chất vải và phương án in thêu.'],
+  ['03', 'Xác nhận thiết kế', 'Thống nhất mẫu đồng phục và thông tin đơn hàng.'],
+  ['04', 'Hoàn thiện & giao hàng', 'Theo dõi tiến độ và nhận sản phẩm theo thỏa thuận.'],
+];
+
 export default function HomePage() {
-  const [collectionList, setCollectionList] = useState<CollectionItem[]>([]);
-  const [newArrivalsList, setNewArrivalsList] = useState<ProductItem[]>([]);
-  const [trendingList, setTrendingList] = useState<ProductItem[]>([]);
-  const [benefitsList, setBenefitsList] = useState<BenefitItem[]>([]);
-  const [activeCategory, setActiveCategory] = useState(0);
+  const [productList, setProductList] = useState<CatalogProduct[]>(catalogProducts);
 
   useEffect(function () {
-    document.title = 'Trang chủ | VERDE';
-    getHomePageData().then(function (data) {
-      setCollectionList(data.collections);
-      setNewArrivalsList(data.newArrivals);
-      setTrendingList(data.trendingProducts);
-      setBenefitsList(data.benefits);
+    document.title = 'VERDE | Đồng phục doanh nghiệp';
+
+    let isActive = true;
+    getProductList().then(function (fetchedProducts) {
+      if (isActive && fetchedProducts.length > 0) {
+        setProductList(fetchedProducts);
+      }
     });
+
+    return function () {
+      isActive = false;
+    };
   }, []);
 
-  const categoryTags = [
-    'Khám phá hết',
-    'Quần áo văn phòng',
-    'Đồ đi chơi',
-    'Đồ thanh lịch',
-    'Tất cả phụ kiện',
+  const categories = [
+    {
+      title: 'Áo polo đồng phục',
+      description: 'Lịch sự, năng động cho môi trường làm việc',
+      image: productList[0] ? productList[0].image : catalogProducts[0].image,
+      query: 'polo',
+    },
+    {
+      title: 'Áo thun đồng phục',
+      description: 'Thoải mái cho hoạt động tập thể và sự kiện',
+      image: productList[1] ? productList[1].image : catalogProducts[1].image,
+      query: 'tshirt',
+    },
+    {
+      title: 'Áo sơ mi công sở',
+      description: 'Chỉn chu, chuyên nghiệp mỗi ngày',
+      image: productList[2] ? productList[2].image : catalogProducts[2].image,
+      query: 'shirt',
+    },
+    {
+      title: 'Quần & đồng phục khác',
+      description: 'Hoàn thiện diện mạo đồng bộ cho đội ngũ',
+      image: productList[3] ? productList[3].image : catalogProducts[3].image,
+      query: 'pants',
+    },
   ];
+
+  const newArrivals = productList.slice(0, 4);
+  const featuredProducts = productList.slice(4, 8);
+  const heroImage = productList[0] ? productList[0].image : catalogProducts[0].image;
+  const customImage = productList[2] ? productList[2].image : catalogProducts[2].image;
 
   return (
     <div className="home-page">
       <Header />
 
-      <section className="hero-section">
-        <div className="hero-container">
-          <div className="hero-content">
-            <span className="hero-tag">DỄ DÀNG. HIỆN ĐẠI. BẠN.</span>
-
-            <h1 className="hero-title">
-              Phong cách<br />
-              Di chuyển cùng<br />
-              <span className="hero-title-accent">bạn.</span>
+      <main>
+        <section className="home-hero">
+          <div className="home-hero__content">
+            <span className="home-eyebrow">VERDE · ĐỒNG PHỤC DOANH NGHIỆP</span>
+            <h1>
+              Đồng phục chỉn chu.<br />
+              <span>Đội ngũ tự tin.</span>
             </h1>
-
-            <p className="hero-description">
-              Những món đồ vượt thời gian, thiết kế chu đáo cho mọi khoảnh khắc trong ngày của bạn.
+            <p>
+              Cùng VERDE xây dựng hình ảnh chuyên nghiệp cho doanh nghiệp
+              với những thiết kế đồng phục hiện đại, thoải mái và phù hợp
+              với bản sắc thương hiệu.
             </p>
-
-            <div className="hero-buttons">
-              <a href="#collection" className="btn-collection">
-                KHÁM PHÁ BỘ SƯU TẬP
-              </a>
-              <a href="#new-arrivals" className="link-new-arrivals">
-                KHÁM PHÁ MỚI VỀ →
-              </a>
+            <div className="home-hero__actions">
+              <Link to="/san-pham" className="home-button home-button--primary">
+                Khám phá sản phẩm
+              </Link>
+              <Link to="/lien-he" className="home-button home-button--text">
+                <span>Tư vấn đồng phục</span>
+                <i className="fa-solid fa-arrow-right"></i>
+              </Link>
+            </div>
+            <div className="home-hero__note">
+              <i className="fa-solid fa-circle"></i> Giải pháp đồng phục cho doanh nghiệp và đội nhóm
             </div>
           </div>
 
-          <div className="hero-media">
-            <div className="hero-backdrop" />
-            <div className="hero-image-wrapper">
-              <img
-                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900&auto=format&fit=crop&q=80"
-                alt="Người mẫu mặc áo blazer và quần âu dạo phố"
-              />
-
-              <div className="hero-floating-badge">
-                <span className="badge-play-icon">
-                  <i className="fa-solid fa-play"></i>
-                </span>
-                <span className="badge-text">KHÁM PHÁ CÂU CHUYỆN</span>
-              </div>
+          <div className="home-hero__visual">
+            <img src={heroImage} alt="Áo polo đồng phục VERDE" />
+            <div className="home-hero__floating">
+              <strong>VERDE</strong>
+              <span>Wear your identity</span>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="collection" className="collection-section">
-        <div className="collection-container">
-          <div className="collection-info">
-            <h2 className="collection-heading">
-              BỘ SƯU TẬP<br />
-              ĐƯỢC CHỌN<br />
-              LỌC
-            </h2>
-
-            <p className="collection-subtext">
-              Những phong cách được chọn lọc cho mọi tâm trạng, dịp lễ và mùa trong năm.
-            </p>
-
-            <a href="#new-arrivals" className="collection-action-link">
-              XEM TẤT CẢ BỘ SƯU TẬP →
-            </a>
+        <section className="home-categories section-wrap" id="danh-muc">
+          <div className="home-section-heading">
+            <div>
+              <span className="home-eyebrow">TÌM KIẾM THEO NHU CẦU</span>
+              <h2>Danh mục đồng phục</h2>
+              <p>Những lựa chọn thiết yếu cho hình ảnh chuyên nghiệp của đội ngũ.</p>
+            </div>
+            <Link to="/san-pham" className="home-view-all">
+              Xem tất cả sản phẩm <i className="fa-solid fa-arrow-right"></i>
+            </Link>
           </div>
 
-          <div className="collection-cards">
-            {collectionList.map(function (item, index) {
+          <div className="home-category-grid">
+            {categories.map(function (category) {
               return (
-                <div key={index} className="collection-item">
-                  <div className="collection-arch-image">
-                    <img src={item.image} alt={item.title} />
+                <Link
+                  to={'/san-pham?category=' + category.query}
+                  className="home-category-card"
+                  key={category.title}
+                >
+                  <div className="home-category-card__image">
+                    <img src={category.image} alt={category.title} loading="lazy" />
+                    <span className="home-category-card__arrow">
+                      <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                    </span>
                   </div>
-                  <h3 className="collection-item-title">{item.title}</h3>
-                  <p className="collection-item-description">{item.description}</p>
-                </div>
+                  <h3>{category.title}</h3>
+                  <p>{category.description}</p>
+                </Link>
               );
             })}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="benefits-section">
-        <div className="benefits-container">
-          {benefitsList.map(function (benefit, index) {
-            return (
-              <div key={index} className="benefit-item">
-                <div className="benefit-icon">
-                  <i className={benefit.iconClass}></i>
-                </div>
-                <div className="benefit-text">
-                  <h4 className="benefit-title">{benefit.title}</h4>
-                  <p className="benefit-description">{benefit.description}</p>
-                </div>
+        <section className="home-benefits">
+          <div className="section-wrap">
+            <div className="home-section-heading home-section-heading--center">
+              <div>
+                <span className="home-eyebrow">GIÁ TRỊ VERDE MANG ĐẾN</span>
+                <h2>Không chỉ là đồng phục</h2>
+                <p>Là cách doanh nghiệp thể hiện tinh thần và bản sắc riêng.</p>
               </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section id="new-arrivals" className="products-section">
-        <div className="products-container">
-          <div className="section-header">
-            <div>
-              <h2 className="section-title">SẢN PHẨM MỚI</h2>
-              <p className="section-subtitle">Bộ sưu tập Xuân / Hè 2025</p>
             </div>
-            <Link to="/san-pham" className="section-link">
-              XEM TẤT CẢ
-            </Link>
-          </div>
 
-          <div className="products-grid-4">
-            {newArrivalsList.map(function (product) {
-              return (
-                <ProductCard
-                  key={product.id}
-                  id={product.id}
-                  image={product.image}
-                  name={product.name}
-                  price={product.price}
-                  priceValue={product.priceValue}
-                  colors={product.colors}
-                  sizes={product.sizes}
-                />
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="promo-banners-section">
-        <div className="promo-container">
-          <div className="promo-banner promo-banner--terracotta">
-            <div className="promo-content">
-              <h3 className="promo-title">
-                PHỤ KIỆN<br />
-                HOÀN THIỆN<br />
-                PHONG CÁCH
-              </h3>
-              <p className="promo-description">
-                Nâng tầm phong cách với những lựa chọn được chúng tôi tuyển chọn.
-              </p>
-              <Link to="/san-pham" className="promo-link">
-                MUA PHỤ KIỆN →
-              </Link>
-            </div>
-            <div className="promo-bag-image">
-              <img
-                src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&auto=format&fit=crop&q=80"
-                alt="Túi da cao cấp"
-              />
-            </div>
-          </div>
-
-          <div className="promo-banner promo-banner--magazine">
-            <div className="promo-content">
-              <h3 className="promo-title">
-                CÂU CHUYỆN<br />
-                THỜI TRANG<br />
-                TẠP CHÍ
-              </h3>
-              <p className="promo-description">
-                Lấy cảm hứng, xu hướng và lời khuyên phong cách vượt thời gian.
-              </p>
-              <Link to="/huong-dan-size" className="promo-link">
-                XEM BẢNG SIZE & VẢI →
-              </Link>
-            </div>
-            <div className="promo-model-image">
-              <img
-                src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&auto=format&fit=crop&q=80"
-                alt="Người mẫu thời trang dạo phố"
-              />
-            </div>
-          </div>
-
-          <div className="promo-banner promo-banner--sale">
-            <div className="promo-content">
-              <h3 className="promo-title">
-                ƯU ĐÃI<br />
-                THỜI HẠN
-              </h3>
-              <p className="promo-description">
-                Tận hưởng giảm giá lên đến 30% cho một số phong cách được chọn.
-              </p>
-              <Link to="/san-pham" className="promo-link">
-                MUA SẮM →
-              </Link>
-            </div>
-            <div className="promo-discount-badge">
-              <span className="badge-upto">UP TO</span>
-              <span className="badge-percent">30%</span>
-              <span className="badge-off">OFF</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="trending-section">
-        <div className="trending-container">
-          <div className="section-header">
-            <div>
-              <h2 className="section-title">ĐANG XU HƯỚNG</h2>
-              <p className="section-subtitle">Được cộng đồng yêu thích nhất</p>
-            </div>
-            <Link to="/san-pham" className="section-link">
-              XEM TẤT CẢ →
-            </Link>
-          </div>
-
-          <div className="products-grid-6">
-            {trendingList.map(function (product) {
-              return (
-                <ProductCard
-                  key={product.id}
-                  id={product.id}
-                  image={product.image}
-                  name={product.name}
-                  price={product.price}
-                  priceValue={product.priceValue}
-                  colors={product.colors}
-                  sizes={product.sizes}
-                />
-              );
-            })}
-          </div>
-
-          <div className="suggestions-bar">
-            <span className="suggestions-label">Phong cách được gợi ý cho bạn:</span>
-            <div className="suggestions-tags">
-              {categoryTags.map(function (tag, index) {
-                let buttonClass = 'tag-btn';
-                if (activeCategory === index) {
-                  buttonClass = 'tag-btn active';
-                }
-
+            <div className="home-benefit-grid">
+              {benefits.map(function (benefit) {
                 return (
-                  <button
-                    key={index}
-                    type="button"
-                    className={buttonClass}
-                    onClick={function () {
-                      setActiveCategory(index);
-                    }}
-                  >
-                    {tag}
-                  </button>
+                  <article className="home-benefit" key={benefit.title}>
+                    <span className="home-benefit__icon">
+                      <i className={benefit.icon}></i>
+                    </span>
+                    <h3>{benefit.title}</h3>
+                    <p>{benefit.description}</p>
+                  </article>
                 );
               })}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <section className="home-products section-wrap" id="san-pham-moi">
+          <div className="home-section-heading">
+            <div>
+              <span className="home-eyebrow">MẪU MỚI NHẤT</span>
+              <h2>Mẫu đồng phục mới</h2>
+              <p>Cập nhật những thiết kế đồng phục hiện đại, dễ ứng dụng cho nhiều ngành nghề.</p>
+            </div>
+            <Link to="/san-pham" className="home-view-all">
+              Xem tất cả <i className="fa-solid fa-arrow-right"></i>
+            </Link>
+          </div>
+
+          <div className="home-product-grid">
+            {newArrivals.map(function (product) {
+              return (
+                <ProductCard
+                  key={product.id}
+                  id={product.id}
+                  image={product.image}
+                  name={product.name}
+                  price={product.price}
+                  colors={product.colors}
+                  sizes={product.sizes}
+                  priceValue={product.priceValue}
+                  category={product.category}
+                  material={product.material}
+                />
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="home-custom">
+          <div className="home-custom__image">
+            <img src={customImage} alt="Thiết kế đồng phục theo yêu cầu VERDE" loading="lazy" />
+          </div>
+          <div className="home-custom__content">
+            <span className="home-eyebrow">THIẾT KẾ THEO YÊU CẦU</span>
+            <h2>Tạo bộ đồng phục mang dấu ấn riêng của doanh nghiệp</h2>
+            <p>
+              Hỗ trợ phối màu, chọn chất liệu và in thêu logo sắc nét giúp đội ngũ của bạn nổi bật và đồng bộ.
+            </p>
+            <ul>
+              <li>Tư vấn phối màu theo bộ nhận diện thương hiệu</li>
+              <li>Lựa chọn nhiều chất liệu vải thoáng mát, bền dáng</li>
+              <li>Thiết kế mẫu 3D trực quan trước khi sản xuất</li>
+            </ul>
+            <Link to="/tu-thiet-ke" className="home-button home-button--light">
+              Bắt đầu tự thiết kế <i className="fa-solid fa-arrow-right"></i>
+            </Link>
+          </div>
+        </section>
+
+        <section className="home-products home-featured section-wrap">
+          <div className="home-section-heading">
+            <div>
+              <span className="home-eyebrow">ĐƯỢC DOANH NGHIỆP ƯA CHUỘNG</span>
+              <h2>Sản phẩm nổi bật</h2>
+              <p>Những mẫu đồng phục được nhiều công ty và tổ chức tin chọn.</p>
+            </div>
+            <Link to="/san-pham" className="home-view-all">
+              Khám phá thêm <i className="fa-solid fa-arrow-right"></i>
+            </Link>
+          </div>
+
+          <div className="home-product-grid">
+            {featuredProducts.map(function (product) {
+              return (
+                <ProductCard
+                  key={product.id}
+                  id={product.id}
+                  image={product.image}
+                  name={product.name}
+                  price={product.price}
+                  colors={product.colors}
+                  sizes={product.sizes}
+                  priceValue={product.priceValue}
+                  category={product.category}
+                  material={product.material}
+                />
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="home-process section-wrap">
+          <div className="home-section-heading">
+            <div>
+              <span className="home-eyebrow">QUY TRÌNH ĐẶT MAY</span>
+              <h2>Đặt đồng phục dễ dàng trong 4 bước</h2>
+            </div>
+          </div>
+
+          <div className="home-process-grid">
+            {processSteps.map(function (step) {
+              const stepNumber = step[0];
+              const stepTitle = step[1];
+              const stepDescription = step[2];
+
+              return (
+                <article className="home-process-card" key={stepNumber}>
+                  <span>{stepNumber}</span>
+                  <h3>{stepTitle}</h3>
+                  <p>{stepDescription}</p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="home-contact">
+          <div>
+            <span className="home-eyebrow">BẮT ĐẦU CÙNG VERDE</span>
+            <h2>Sẵn sàng tạo nên diện mạo mới cho đội ngũ?</h2>
+            <p>Liên hệ với chúng tôi để được tư vấn mẫu đồng phục phù hợp.</p>
+          </div>
+          <Link to="/lien-he" className="home-button home-button--light">
+            Liên hệ tư vấn <i className="fa-solid fa-arrow-right"></i>
+          </Link>
+        </section>
+      </main>
 
       <Footer />
     </div>

@@ -1,6 +1,11 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import PasswordInput from '@/components/PasswordInput';
+import { registerUserApi } from '@/api';
+
+function isValidEmail(emailValue: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
+}
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -11,22 +16,26 @@ export default function RegisterPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(function () {
     document.title = 'Đăng ký | Đồng phục';
   }, []);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    if (fullName.trim() === '') {
+    const cleanFullName = fullName.trim();
+    const cleanEmail = email.trim();
+
+    if (cleanFullName === '') {
       setErrorMessage('Vui lòng nhập họ và tên của bạn.');
       setSuccessMessage('');
       return;
     }
 
-    if (email.trim() === '') {
-      setErrorMessage('Vui lòng nhập địa chỉ email.');
+    if (cleanEmail === '' || !isValidEmail(cleanEmail)) {
+      setErrorMessage('Vui lòng nhập địa chỉ email hợp lệ.');
       setSuccessMessage('');
       return;
     }
@@ -44,11 +53,29 @@ export default function RegisterPage() {
     }
 
     setErrorMessage('');
-    setSuccessMessage('Đăng ký thành công! Đang chuyển sang trang đăng nhập...');
+    setSuccessMessage('');
+    setIsSubmitting(true);
 
-    setTimeout(function () {
-      navigate('/dang-nhap');
-    }, 1500);
+    try {
+      await registerUserApi({
+        fullName: cleanFullName,
+        email: cleanEmail,
+        password: password,
+      });
+
+      setSuccessMessage('Đăng ký tài khoản thành công! Đang chuyển sang trang đăng nhập...');
+      setTimeout(function () {
+        navigate('/dang-nhap');
+      }, 1500);
+    } catch (error) {
+      let message = 'Đăng ký thất bại. Vui lòng thử lại.';
+      if (error instanceof Error) {
+        message = error.message;
+      }
+      setErrorMessage(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -73,7 +100,7 @@ export default function RegisterPage() {
         </div>
       )}
 
-      <form className="auth-form" onSubmit={handleSubmit}>
+      <form className="auth-form" onSubmit={handleSubmit} noValidate>
         <div className="auth-form__field">
           <label htmlFor="register-full-name">Họ và tên</label>
           <input
@@ -130,9 +157,18 @@ export default function RegisterPage() {
           }}
         />
 
-        <button className="auth-form__submit" type="submit">
-          <span>Đăng ký</span>
-          <i className="fa-solid fa-arrow-right"></i>
+        <button className="auth-form__submit" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? (
+            <>
+              <i className="fa-solid fa-spinner fa-spin"></i>
+              <span>Đang tạo tài khoản...</span>
+            </>
+          ) : (
+            <>
+              <span>Đăng ký</span>
+              <i className="fa-solid fa-arrow-right"></i>
+            </>
+          )}
         </button>
       </form>
 

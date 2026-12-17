@@ -13,7 +13,7 @@
   }
 
   h1 {
-    color: #3f4b36;
+    color: #262925;
     font-size: 1.75rem;
     font-weight: 500;
     letter-spacing: -0.5px;
@@ -41,12 +41,12 @@
   border: 1px solid #d8decf;
   border-radius: 6px;
   background: #fff;
-  color: #607354;
+  color: #465440;
   font-size: 0.875rem;
   white-space: nowrap;
 
   &:hover {
-    border-color: #829573;
+    border-color: #465440;
     background: #f2f5ed;
   }
 }
@@ -180,7 +180,7 @@
     height: 92px;
     flex-shrink: 0;
     object-fit: cover;
-    background: #eeece5;
+    background: #f1efe9;
   }
 
   h3 {
@@ -283,7 +283,7 @@
     }
 
     h3 {
-      color: #566b46;
+      color: #465440;
       font-size: 0.875rem;
       font-weight: 600;
     }
@@ -345,7 +345,7 @@
 
   h3 {
     margin-bottom: 12px;
-    color: #536647;
+    color: #55644e;
     font-size: 0.875rem;
     font-weight: 500;
   }
@@ -356,7 +356,7 @@
 }
 
 .order-detail-payment-method {
-  color: #637654;
+  color: #465440;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -375,7 +375,7 @@
 
   &--paid {
     background: #eaf2e4;
-    color: #5c7949;
+    color: #465440;
   }
 }
 
@@ -405,7 +405,7 @@
   }
 
   dd {
-    color: #56674a;
+    color: #55644e;
     white-space: nowrap;
   }
 
@@ -415,12 +415,12 @@
     border-top: 1px solid #e5e8dd;
 
     dt {
-      color: #536647;
+      color: #55644e;
       font-weight: 500;
     }
 
     dd {
-      color: #435b35;
+      color: #55644e;
       font-size: 1.25rem;
       font-weight: 600;
     }

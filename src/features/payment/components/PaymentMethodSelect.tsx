@@ -20,12 +20,6 @@ export default function PaymentMethodSelect(props: PaymentMethodSelectProps) {
       description: 'Tự động điền số tiền và mã đơn hàng chính xác',
       iconClass: 'fa-solid fa-qrcode',
     },
-    {
-      id: 'online',
-      title: 'Thanh toán trực tuyến',
-      description: 'Thẻ Doanh nghiệp / Visa, Master qua OnePay/VNPay',
-      iconClass: 'fa-regular fa-credit-card',
-    },
   ];
 
   return (

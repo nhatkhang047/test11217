@@ -1,18 +1,38 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
+import { useAuth } from '@/features/auth/AuthContext';
 import { useCart } from '@/features/cart/CartContext';
+import { formatShirtLogos } from '@/features/shirt-customization/shirtLogos';
 import { formatCartPrice } from '@/utils/cart';
+import { findShirtModel } from '@/features/shirt-customization/shirtModels';
+import { PATHS } from '@/router/paths';
 import './ProductsPage.scss';
 import './CartPage.scss';
 
 export default function CartPage() {
   const { items, totalQuantity, totalPrice, updateQuantity, removeItem } = useCart();
+  const authContext = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.title = 'Giỏ hàng | VERDE';
   }, []);
+
+  function handleProceedToCheckout() {
+    if (!authContext.isAuthenticated) {
+      navigate(PATHS.LOGIN, {
+        state: {
+          from: PATHS.CHECKOUT,
+          notice: 'Vui lòng đăng nhập để tiến hành thanh toán đơn hàng.',
+        },
+      });
+      return;
+    }
+
+    navigate(PATHS.CHECKOUT);
+  }
 
   return (
     <div className="catalog-page cart-page">
@@ -63,6 +83,10 @@ export default function CartPage() {
                                 </p>
                               )}
                               {item.size && <p>Kích cỡ: {item.size}</p>}
+                              {item.shirtLogos && <p>Thiết kế · {formatShirtLogos(item.shirtLogos)}</p>}
+                              {findShirtModel(item.productId) && (
+                                <Link className="cart-edit-design" to={PATHS.DESIGN} state={{ itemId: item.id }}>Chỉnh sửa</Link>
+                              )}
                             </div>
                           </div>
                         </td>
@@ -112,7 +136,16 @@ export default function CartPage() {
                   <div className="cart-summary__total"><dt>Tổng tiền sản phẩm</dt><dd aria-live="polite">{formatCartPrice(totalPrice)}</dd></div>
                 </dl>
                 <p>Chưa bao gồm phí vận chuyển.</p>
-                <Link className="cart-button" to="/thanh-toan">Tiến hành thanh toán</Link>
+                <button
+                  type="button"
+                  className="cart-button"
+                  onClick={handleProceedToCheckout}
+                >
+                  Tiến hành thanh toán
+                </button>
+                {!authContext.isAuthenticated ? (
+                  <p>Vui lòng đăng nhập khi bấm thanh toán để lưu đơn hàng vào tài khoản của bạn.</p>
+                ) : null}
               </aside>
             </div>
           ) : (

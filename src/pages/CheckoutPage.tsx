@@ -1,11 +1,16 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Header from '@/components/Header/Header';
 import Footer from '@/components/Footer/Footer';
+import { createVnpayPaymentUrl } from '@/api';
 import { orderPaymentMethodLabels } from '@/constants/orders';
+import { useAuth } from '@/features/auth/AuthContext';
 import { useCart } from '@/features/cart/CartContext';
+import { useOrders } from '@/features/orders/OrdersContext';
+import { formatShirtLogos } from '@/features/shirt-customization/shirtLogos';
+import { PATHS } from '@/router/paths';
 import type { ShippingAddress } from '@/types/address';
-import type { OrderPaymentMethod } from '@/types/order';
+import type { Order, OrderPaymentMethod } from '@/types/order';
 import { addressesStorageKey, formatShippingAddress, loadSavedAddresses } from '@/utils/addresses';
 import { formatCartPrice } from '@/utils/cart';
 import { parseCheckoutDraft } from '@/utils/checkout';
@@ -17,9 +22,22 @@ type AddressState = {
     error: string;
 };
 
-const paymentMethods: { value: OrderPaymentMethod; description: string }[] = [
-    { value: 'cod', description: 'Thanh toán cho nhân viên giao hàng khi nhận sản phẩm.' },
-    { value: 'bank_transfer', description: 'Lựa chọn thanh toán bằng hình thức chuyển khoản ngân hàng.' },
+const paymentMethods: { value: OrderPaymentMethod; description: string; iconClass: string }[] = [
+    {
+        value: 'cod',
+        description: 'Thanh toán cho nhân viên giao hàng khi nhận sản phẩm.',
+        iconClass: 'fa-solid fa-money-bill-wave',
+    },
+    {
+        value: 'bank_transfer',
+        description: 'Chuyển khoản ngân hàng hoặc quét mã VietQR 24/7 tại trang thanh toán.',
+        iconClass: 'fa-solid fa-building-columns',
+    },
+    {
+        value: 'vnpay',
+        description: 'Thanh toán trực tuyến qua cổng VNPay.',
+        iconClass: 'fa-solid fa-credit-card',
+    },
 ];
 
 function readAddressState(): AddressState {
@@ -31,20 +49,31 @@ function readAddressState(): AddressState {
 }
 
 export default function CheckoutPage() {
-    const { items, totalQuantity, totalPrice } = useCart();
+    const { items, totalQuantity, totalPrice, clearCart } = useCart();
+    const { addOrder } = useOrders();
+    const { currentUser } = useAuth();
     const location = useLocation();
+    const navigate = useNavigate();
     const [initialDraft] = useState(() => parseCheckoutDraft(location.state?.checkoutDraft));
     const [addressState, setAddressState] = useState(readAddressState);
     const [selectedAddressId, setSelectedAddressId] = useState(initialDraft.selectedAddressId);
     const [paymentMethod, setPaymentMethod] = useState<OrderPaymentMethod>(initialDraft.paymentMethod);
     const [note, setNote] = useState(initialDraft.note);
     const [formError, setFormError] = useState('');
+    const [confirmError, setConfirmError] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const reviewRef = useRef<HTMLDialogElement>(null);
     const selectedAddress = addressState.addresses.find((address) => address.id === selectedAddressId)
         ?? addressState.addresses.find((address) => address.isDefault)
         ?? addressState.addresses[0];
     const checkoutDraft = { selectedAddressId: selectedAddress?.id ?? null, paymentMethod, note };
     const addressLinkState = { returnToCheckout: true, checkoutDraft };
+
+    let shippingFee = 30000;
+    if (totalPrice >= 500000 || totalPrice === 0) {
+        shippingFee = 0;
+    }
+    const finalTotalAmount = totalPrice + shippingFee;
 
     useEffect(() => {
         document.title = 'Thanh toán | VERDE';
@@ -90,7 +119,127 @@ export default function CheckoutPage() {
         }
 
         setFormError('');
+        setConfirmError('');
         reviewRef.current?.showModal();
+    }
+
+    async function handleConfirmOrder() {
+        if (!selectedAddress || items.length === 0) {
+            setConfirmError('Thiếu thông tin địa chỉ hoặc sản phẩm trong giỏ hàng.');
+            return;
+        }
+
+        const now = new Date();
+        const nowIso = now.toISOString();
+        const year = String(now.getFullYear());
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const randomCode = String(Math.floor(1000 + Math.random() * 9000));
+        const orderId = 'order-' + Date.now();
+        const orderCode = 'VD-' + year + month + day + '-' + randomCode;
+
+        const orderItems = items.map(function (item, index) {
+            return {
+                id: orderId + '-item-' + (index + 1),
+                productId: item.productId,
+                name: item.name,
+                image: item.image,
+                unitPrice: item.unitPrice,
+                color: item.color,
+                size: item.size,
+                quantity: item.quantity,
+            };
+        });
+
+        let customerName = selectedAddress.name;
+        let customerEmail = 'khachhang@verde.vn';
+        if (currentUser) {
+            customerName = currentUser.fullName || selectedAddress.name;
+            customerEmail = currentUser.email || customerEmail;
+        }
+
+        const newOrder: Order = {
+            id: orderId,
+            code: orderCode,
+            status: 'pending',
+            createdAt: nowIso,
+            updatedAt: nowIso,
+            customer: {
+                name: customerName,
+                email: customerEmail,
+            },
+            recipient: {
+                name: selectedAddress.name,
+                phone: selectedAddress.phone,
+                province: selectedAddress.province,
+                district: selectedAddress.district || '',
+                ward: selectedAddress.ward,
+                detail: selectedAddress.detail,
+                note: selectedAddress.note || '',
+            },
+            items: orderItems,
+            currency: 'VND',
+            subtotal: totalPrice,
+            shippingFee: shippingFee,
+            discountAmount: 0,
+            totalAmount: finalTotalAmount,
+            paymentMethod: paymentMethod,
+            paymentStatus: 'unpaid',
+            paidAt: null,
+            statusHistory: [
+                {
+                    status: 'pending',
+                    changedAt: nowIso,
+                    note: 'Đơn hàng đã được tạo và chờ xác nhận.',
+                },
+            ],
+            note: note.trim(),
+            cancelledAt: null,
+            cancellationReason: '',
+        };
+
+        if (paymentMethod === 'vnpay') {
+            setIsSubmitting(true);
+            setConfirmError('');
+            try {
+                const vnpayResult = await createVnpayPaymentUrl({
+                    orderCode: orderCode,
+                    amount: finalTotalAmount,
+                    orderInfo: 'Thanh toan don hang ' + orderCode,
+                });
+                addOrder(newOrder);
+                clearCart();
+                reviewRef.current?.close();
+                window.location.href = vnpayResult.paymentUrl;
+            } catch (error) {
+                let message = 'Không thể kết nối cổng thanh toán VNPay. Vui lòng thử lại.';
+                if (error instanceof Error) {
+                    message = error.message;
+                }
+                setConfirmError(message);
+            } finally {
+                setIsSubmitting(false);
+            }
+            return;
+        }
+
+        try {
+            const savedOrder = addOrder(newOrder);
+            clearCart();
+            reviewRef.current?.close();
+
+            if (paymentMethod === 'bank_transfer') {
+                navigate(PATHS.PAYMENT, { state: { order: savedOrder } });
+            } else {
+                navigate('/don-hang/' + encodeURIComponent(savedOrder.id));
+            }
+        } catch (error) {
+            let message = 'Không thể tạo đơn hàng. Vui lòng thử lại.';
+            if (error instanceof Error) {
+                message = error.message;
+            }
+            setConfirmError(message);
+        }
     }
 
     return (
@@ -195,13 +344,7 @@ export default function CheckoutPage() {
                                                     required
                                                 />
                                                 <span className="checkout-payment-icon" aria-hidden="true">
-                                                    <svg viewBox="0 0 24 24" fill="none">
-                                                        {method.value === 'cod' ? (
-                                                            <><rect x="3" y="6" width="18" height="13" rx="2" /><circle cx="12" cy="12.5" r="3" /><path d="M6 10h1m10 5h1" /></>
-                                                        ) : (
-                                                            <><path d="m3 8 9-5 9 5H3Zm0 13h18M5 11v7m7-7v7m7-7v7" /></>
-                                                        )}
-                                                    </svg>
+                                                    <i className={method.iconClass}></i>
                                                 </span>
                                                 <span className="checkout-choice__content">
                                                     <strong>{orderPaymentMethodLabels[method.value]}{method.value === 'cod' && ' (COD)'}</strong>
@@ -246,6 +389,7 @@ export default function CheckoutPage() {
                                                     <span>SL: {item.quantity}</span>
                                                 </div>
                                                 <p>{formatCartPrice(item.unitPrice * item.quantity)}</p>
+                                                {item.shirtLogos && <p>Thiết kế · {formatShirtLogos(item.shirtLogos)}</p>}
                                             </div>
                                         </li>
                                     ))}
@@ -253,16 +397,16 @@ export default function CheckoutPage() {
                                 <Link className="checkout-summary__edit checkout-text-link" to="/gio-hang">Chỉnh sửa giỏ hàng</Link>
                                 <dl className="checkout-totals">
                                     <div><dt>Tiền sản phẩm</dt><dd>{formatCartPrice(totalPrice)}</dd></div>
-                                    <div><dt>Phí vận chuyển</dt><dd>Chưa xác định</dd></div>
-                                    <div className="checkout-totals__total"><dt>Tạm tính</dt><dd aria-live="polite">{formatCartPrice(totalPrice)}</dd></div>
+                                    <div><dt>Phí vận chuyển</dt><dd>{shippingFee === 0 ? 'Miễn phí' : formatCartPrice(shippingFee)}</dd></div>
+                                    <div className="checkout-totals__total"><dt>Tổng thanh toán</dt><dd aria-live="polite">{formatCartPrice(finalTotalAmount)}</dd></div>
                                 </dl>
-                                <p className="checkout-summary__shipping-note">Phí vận chuyển sẽ được xác nhận khi đặt hàng.</p>
+                                <p className="checkout-summary__shipping-note">Miễn phí vận chuyển cho đơn hàng từ 500.000đ.</p>
                                 {formError && <p className="checkout-feedback" role="alert">{formError}</p>}
                                 {!selectedAddress && <p className="checkout-summary__missing-address">Vui lòng thêm địa chỉ giao hàng để tiếp tục.</p>}
                                 <button className="checkout-button" type="submit" disabled={!selectedAddress || Boolean(addressState.error)}>
-                                    Xem lại thông tin
+                                    Tiếp tục xác nhận đơn hàng
                                 </button>
-                                <p className="checkout-summary__notice">Kiểm tra thông tin trước khi đặt hàng. Bước này chưa phát sinh thanh toán.</p>
+                                <p className="checkout-summary__notice">Kiểm tra lại thông tin giao nhận và thanh toán ở bước xác nhận kế tiếp.</p>
                             </aside>
                         </form>
                     )}
@@ -291,11 +435,44 @@ export default function CheckoutPage() {
                 {note.trim() && <div className="checkout-review__section"><h3>Ghi chú đơn hàng</h3><p>{note.trim()}</p></div>}
                 <dl className="checkout-totals">
                     <div><dt>Số lượng</dt><dd>{totalQuantity} sản phẩm</dd></div>
-                    <div><dt>Phí vận chuyển</dt><dd>Chưa xác định</dd></div>
-                    <div className="checkout-totals__total"><dt>Tạm tính</dt><dd>{formatCartPrice(totalPrice)}</dd></div>
+                    <div><dt>Phí vận chuyển</dt><dd>{shippingFee === 0 ? 'Miễn phí' : formatCartPrice(shippingFee)}</dd></div>
+                    <div className="checkout-totals__total"><dt>Tổng thanh toán</dt><dd>{formatCartPrice(finalTotalAmount)}</dd></div>
                 </dl>
-                <p id="checkout-review-notice" className="checkout-review__notice">Thông tin đang ở bước xem lại. Đơn hàng chưa được tạo và chưa phát sinh thanh toán.</p>
-                <form method="dialog"><button className="checkout-button" type="submit" autoFocus>Tiếp tục chỉnh sửa</button></form>
+                {confirmError && <p className="checkout-feedback" role="alert">{confirmError}</p>}
+                <p id="checkout-review-notice" className="checkout-review__notice">
+                    {paymentMethod === 'vnpay'
+                        ? 'Sau khi xác nhận, server Node.js sẽ ký bảo mật HMAC SHA512 và chuyển bạn sang cổng thanh toán VNPay Sandbox.'
+                        : paymentMethod === 'bank_transfer'
+                            ? 'Sau khi xác nhận, hệ thống sẽ chuyển bạn đến trang chuyển khoản VietQR / MB Bank để hoàn tất thanh toán.'
+                            : 'Sau khi xác nhận, đơn hàng sẽ được tạo ngay và lưu vào mục Đơn hàng của tôi.'}
+                </p>
+                <div className="checkout-review__actions">
+                    <button
+                        className="checkout-button checkout-button--secondary"
+                        type="button"
+                        disabled={isSubmitting}
+                        onClick={function () {
+                            reviewRef.current?.close();
+                        }}
+                    >
+                        Chỉnh sửa lại
+                    </button>
+                    <button
+                        className="checkout-button"
+                        type="button"
+                        disabled={isSubmitting}
+                        onClick={handleConfirmOrder}
+                    >
+                        <i className={isSubmitting ? 'fa-solid fa-spinner fa-spin' : 'fa-solid fa-circle-check'}></i>
+                        <span>
+                            {isSubmitting
+                                ? 'Đang chuyển sang VNPay...'
+                                : paymentMethod === 'vnpay'
+                                    ? 'Thanh toán qua VNPay'
+                                    : 'Xác nhận đặt hàng'}
+                        </span>
+                    </button>
+                </div>
             </dialog>
         </div>
     );
